@@ -5,12 +5,25 @@
 지름 100 mm 공 안에 센서, 빛, 진동, 소리, 무선 충전을 넣고, 아이폰 앱과 AI 서버까지 이어 만든 시제품입니다.
 회로와 3D 케이스부터 펌웨어, 앱, 서버까지 한 저장소에 있습니다.
 
-| 흔들면 바로 답합니다 | 폭탄이 곧 터집니다 | 받침대 위에서 쉽니다 |
-|:---:|:---:|:---:|
-| <img src="docs/readme/shake.webp" width="270" alt="손으로 공을 흔들 때마다 분홍, 빨강, 노랑, 초록, 하늘색으로 번쩍이는 영상"> | <img src="docs/readme/bomb.webp" width="270" alt="공이 점점 빠르게 깜빡이다가 빨갛게 터지는 영상"> | <img src="docs/readme/rainbow.webp" width="270" alt="충전 받침대 위의 공이 무지개색으로 천천히 바뀌는 영상"> |
-| 공 안의 센서가 흔들림을 알아채면 색이 바뀌고 진동과 소리가 납니다. | 깜빡임이 점점 빨라지다가 빨갛게 터집니다. 그때 공을 든 사람이 집니다. | 공을 올려 두면 무선으로 충전합니다. 선을 꽂을 구멍이 없습니다. |
+<table>
+  <tr>
+    <th width="33%" align="center">흔들면 바로 답합니다</th>
+    <th width="33%" align="center">폭탄이 곧 터집니다</th>
+    <th width="33%" align="center">받침대 위에서 쉽니다</th>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="docs/readme/shake.webp" width="100%" alt="손으로 공을 흔들 때마다 분홍, 빨강, 노랑, 초록, 하늘색으로 번쩍이는 영상"></td>
+    <td width="33%" align="center"><img src="docs/readme/bomb.webp" width="100%" alt="공이 점점 빠르게 깜빡이다가 빨갛게 터지는 영상"></td>
+    <td width="33%" align="center"><img src="docs/readme/rainbow.webp" width="100%" alt="충전 받침대 위의 공이 무지개색으로 천천히 바뀌는 영상"></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">공 안의 센서가 흔들림을 알아채면 색이 바뀌고 진동과 소리가 납니다.</td>
+    <td width="33%" align="center">깜빡임이 점점 빨라지다가 빨갛게 터집니다. 그때 공을 든 사람이 집니다.</td>
+    <td width="33%" align="center">공을 올려 두면 무선으로 충전합니다. 선을 꽂을 구멍이 없습니다.</td>
+  </tr>
+</table>
 
-<p align="center"><a href="docs/readme/demo.mp4">이어서 보기 (26초, 소리 없음)</a></p>
+<p align="center"><a href="docs/readme/demo.webp">승리 장면까지 이어서 크게 보기 (26초, 소리 없음)</a></p>
 
 직접 만든 공을 찍은 영상입니다. 촬영할 때는 앱 대신 맥의 [촬영용 도구](tools/ball_show/)를 썼습니다. 앱이 보내는 것과 같은 블루투스 명령으로 공을 움직입니다.
 
