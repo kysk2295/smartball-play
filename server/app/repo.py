@@ -84,8 +84,9 @@ class Repo(ABC):
 
     # AI usage
     @abstractmethod
-    def count_ai(self, since: str, device_id: str | None = None) -> int:
-        """Counted AI requests since `since` (quota-blocked ones excluded); device_id None = all devices."""
+    def count_ai(self, since: str, device_id: str | None = None, chat: bool | None = None) -> int:
+        """Counted AI requests since `since` (quota-blocked ones excluded); device_id None = all devices;
+        chat True = only talking, False = only games, None = both."""
     @abstractmethod
     def insert_ai_request(self, row: dict) -> None: ...
     @abstractmethod
@@ -298,12 +299,14 @@ class SqliteRepo(Repo):
         self._set("my_game", fields, "device_id = ? AND id = ?", [device_id, game_id])
 
     # ------------------------------------------------ AI usage
-    def count_ai(self, since, device_id=None):
+    def count_ai(self, since, device_id=None, chat=None):
         sql = "SELECT COUNT(*) AS n FROM ai_request WHERE created_at >= ? AND source <> 'quota'"
         args: list = [since]
         if device_id is not None:
             sql += " AND device_id = ?"
             args.append(device_id)
+        if chat is not None:
+            sql += " AND kind = 'chat'" if chat else " AND kind <> 'chat'"
         return self._one(sql, args)["n"]
 
     def insert_ai_request(self, row):

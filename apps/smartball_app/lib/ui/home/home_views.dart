@@ -26,10 +26,11 @@ class MainView extends StatelessWidget {
     required this.onBallTab,
     required this.onGamesTab,
     required this.onType,
+    required this.onTalk,
   });
 
   final VoiceFlow flow;
-  final VoidCallback onBallTab, onGamesTab, onType;
+  final VoidCallback onBallTab, onGamesTab, onType, onTalk;
 
   static const suggestions = ['폭탄 돌리기 하자', '얼음 땡 셋이서', '과녁 맞히기'];
 
@@ -140,55 +141,64 @@ class MainView extends StatelessWidget {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Press(
-                  onTap: () => flow.startListening(),
-                  semantics: '공을 눌러서 말하기',
-                  child: _HomeStage(scale: stageScale),
-                ),
-                Text('공을 눌러서 말해 봐!',
-                    style: T.d(compact ? 30 : 34, height: 1.15),
-                    textAlign: TextAlign.center),
-                const SizedBox(height: 6),
-                if (issue != null) ...[
-                  const SizedBox(height: 8),
-                  _issueCard(context, issue),
-                ] else ...[
-                  if (notice != null)
-                    Text(notice,
-                        textAlign: TextAlign.center,
-                        style: T.b(15, color: C.speak, height: 1.45))
-                  else if (flow.quotaOut)
-                    Text('오늘 만들기는 다 썼어. 내일 또 만들 수 있어',
-                        textAlign: TextAlign.center,
-                        style: T.b(15, color: C.speak, height: 1.45))
-                  else
-                    const _Greeting(),
-                  const SizedBox(height: 18),
-                  if (flow.quotaOut)
-                    _SuggestChip(
-                      text: '기본 게임 고르기',
-                      type: GameType.shakeCount,
-                      onTap: onGamesTab,
-                    )
-                  else
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final (i, s) in suggestions.indexed)
-                          _SuggestChip(
-                            text: s,
-                            type: _suggestTypes[i],
-                            onTap: () => flow.generate(s),
-                          ),
-                      ],
-                    ),
+            child: LayoutBuilder(
+              builder: (context, room) => Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Press(
+                    onTap: () => flow.startListening(),
+                    semantics: '공을 눌러서 말하기',
+                    child: _HomeStage(
+                        scale: compact
+                            ? stageScale
+                            // 글과 버튼(약 290)을 다 놓고 남는 만큼만
+                            : math.min(stageScale,
+                                math.max(0.5, (room.maxHeight - 290) / 320))),
+                  ),
+                  Text('공을 눌러서 말해 봐!',
+                      style: T.d(compact ? 30 : 34, height: 1.15),
+                      textAlign: TextAlign.center),
+                  const SizedBox(height: 6),
+                  if (issue != null) ...[
+                    const SizedBox(height: 8),
+                    _issueCard(context, issue),
+                  ] else ...[
+                    if (notice != null)
+                      Text(notice,
+                          textAlign: TextAlign.center,
+                          style: T.b(15, color: C.speak, height: 1.45))
+                    else if (flow.quotaOut)
+                      Text('오늘 만들기는 다 썼어. 내일 또 만들 수 있어',
+                          textAlign: TextAlign.center,
+                          style: T.b(15, color: C.speak, height: 1.45))
+                    else
+                      const _Greeting(),
+                    const SizedBox(height: 18),
+                    if (flow.quotaOut)
+                      _SuggestChip(
+                        text: '기본 게임 고르기',
+                        type: GameType.shakeCount,
+                        onTap: onGamesTab,
+                      )
+                    else
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final (i, s) in suggestions.indexed)
+                            _SuggestChip(
+                              text: s,
+                              type: _suggestTypes[i],
+                              onTap: () => flow.generate(s),
+                            ),
+                        ],
+                      ),
+                    const SizedBox(height: 10),
+                    _TalkChip(onTap: onTalk),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -414,8 +424,7 @@ class _BallPill extends StatelessWidget {
                 ],
                 if (on && battery != null) ...[
                   const SizedBox(width: 8),
-                  if (charging)
-                    const Icon(Icons.bolt, size: 16, color: C.win),
+                  if (charging) const Icon(Icons.bolt, size: 16, color: C.win),
                   Text('$battery%',
                       style: T.m(13,
                           color: charging
@@ -627,6 +636,36 @@ class _SuggestChip extends StatelessWidget {
               GameIcon(type, size: 24, radius: 8, iconSize: 14),
               const SizedBox(width: 8),
               Text(text, style: T.b(14, weight: FontWeight.w500)),
+            ],
+          ),
+        ),
+      );
+}
+
+/// "공이랑 이야기하기": 게임 말고 그냥 이야기.
+class _TalkChip extends StatelessWidget {
+  const _TalkChip({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Press(
+        onTap: onTap,
+        semantics: '공이랑 이야기하기',
+        child: Container(
+          height: 46,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            color: C.speak.withOpacity(0.12),
+            border: Border.all(color: C.speak.withOpacity(0.45)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Ic(Ic.talk, size: 20, color: C.speak),
+              const SizedBox(width: 9),
+              Text('공이랑 이야기하기',
+                  style: T.b(15, color: C.speak, weight: FontWeight.w500)),
             ],
           ),
         ),

@@ -16,6 +16,10 @@ class Ic extends StatelessWidget {
 
   static final mic = _wrap('<rect x="9" y="3" width="6" height="11" rx="3"/>'
       '<path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>');
+  static final talk = _wrap(
+      '<path d="M12 4c5 0 8.5 3 8.5 7s-3.5 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5 20l.9-3.7C4.4 15 3.5 13.1 3.5 11c0-4 3.5-7 8.5-7z"/>'
+      '<path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+      join: true);
   static final keyboard = _wrap(
       '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>',
       sw: 1.8);

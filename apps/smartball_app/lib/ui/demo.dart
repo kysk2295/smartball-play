@@ -14,6 +14,7 @@ import '../game/sensor_games.dart';
 import '../game/session_report.dart';
 import '../game/vision_scoring.dart';
 import '../protocol/messages.dart';
+import '../services/api_client.dart' show TalkLine;
 import '../services/app_state.dart';
 import '../services/repos.dart';
 import 'ar/ar_screen.dart';
@@ -25,6 +26,8 @@ import 'play/play_views.dart';
 import 'profiles/nickname_screen.dart';
 import 'profiles/who_plays.dart';
 import 'shell.dart';
+import 'talk/talk_flow.dart';
+import 'talk/talk_screen.dart';
 import 'theme.dart';
 import 'welcome_screen.dart';
 import 'widgets.dart';
@@ -33,7 +36,7 @@ const demoScreens = [
   'Main', 'Listen', 'Think', 'Card', 'Play', 'Pick', 'Result', 'ArSetup',
   'ArLive', //
   'ArResult', 'ArBingo', 'Games', 'Records', 'Ball', 'Welcome', 'Nickname',
-  'WhoPlays',
+  'WhoPlays', 'Talk', 'TalkListen',
 ];
 
 Future<Rule> _asset(String id,
@@ -226,6 +229,23 @@ class _DemoScreenState extends State<DemoScreen> {
         return const AppShell(initialTab: 3, demoProfiles: demoProfiles);
       case 'Welcome':
         return const WelcomeScreen();
+      case 'Talk':
+        return TalkScreen(
+            flow: TalkFlow()
+              ..phase = TalkPhase.speaking
+              ..light = const Color(0xFF14DC50)
+              ..lines.addAll(const [
+                TalkLine(true, '공룡은 왜 없어졌어?'),
+                TalkLine(false,
+                    '아주 큰 돌덩이가 우주에서 떨어져서 날씨가 추워졌대. 그래도 새는 공룡의 먼 친척이야!'),
+              ]));
+      case 'TalkListen':
+        return TalkScreen(
+            flow: TalkFlow()
+              ..phase = TalkPhase.listening
+              ..light = const Color(0xFF005AFF)
+              ..heard = '그럼 닭도 공룡이야?'
+              ..level.value = 0.6);
       case 'Nickname':
         return const NicknameScreen(first: true);
       case 'WhoPlays':

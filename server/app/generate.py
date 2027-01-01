@@ -93,47 +93,48 @@ def _llm_params_schema(ps: dict) -> dict:
 
 @lru_cache(maxsize=1)
 def llm_schema() -> dict:
+    """One rule object whose `params` is one of the ten per-game shapes. Repeating the whole rule per game
+    type made the API answer 400 "compiled grammar is too large", so the schema itself does not tie
+    game_type to its params shape: normalize() rejects a mix."""
     fb = {"enum": ["OK", "FAIL", "TICK", "BOOM", "GO", "CAPTURE"]}
-    variants = []
-    for gt, ps in param_schemas().items():
-        variants.append({
-            "type": "object",
-            "additionalProperties": False,
-            "required": ["id", "title", "game_type", "mode", "players", "rounds", "params", "texts", "feedback"],
-            "properties": {
-                "id": {"type": "string", "description": "소문자 영문·숫자·하이픈, 40자 이하"},
-                "title": {"type": "string", "description": "한국어 게임 이름, 30자 이하"},
-                "game_type": {"const": gt},
-                "mode": {"const": rules.mode_for(gt)},
-                "players": {
-                    "type": "object", "additionalProperties": False, "required": ["count", "balls", "turns"],
-                    "properties": {
-                        "count": {"type": "integer", "description": "1~4"},
-                        "balls": {"type": "integer", "description": "1~2 (VISION은 1)"},
-                        "turns": {"enum": ["ALTERNATE", "SIMULTANEOUS"]},
-                    },
-                },
-                "rounds": {"type": "integer", "description": "1~5"},
-                "params": _llm_params_schema(ps),
-                "texts": {
-                    "type": "object", "additionalProperties": False,
-                    "required": ["intro", "win", "lose", "round_start"],
-                    "properties": {k: {"type": "string", "description": "60자 이하, 아이에게 읽어 줄 쉬운 반말"
-                                       + (" (없으면 빈 문자열)" if k == "round_start" else "")}
-                                   for k in ("intro", "win", "lose", "round_start")},
-                },
-                "feedback": {
-                    "type": "object", "additionalProperties": False, "required": ["on_event", "on_win", "on_lose"],
-                    "properties": {"on_event": fb, "on_win": fb, "on_lose": fb},
+    rule = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["id", "title", "game_type", "mode", "players", "rounds", "params", "texts", "feedback"],
+        "properties": {
+            "id": {"type": "string", "description": "소문자 영문·숫자·하이픈, 40자 이하"},
+            "title": {"type": "string", "description": "한국어 게임 이름, 30자 이하"},
+            "game_type": {"enum": list(param_schemas())},
+            "mode": {"enum": ["SENSOR", "VISION"]},
+            "players": {
+                "type": "object", "additionalProperties": False, "required": ["count", "balls", "turns"],
+                "properties": {
+                    "count": {"type": "integer", "description": "1~4"},
+                    "balls": {"type": "integer", "description": "1~2 (VISION은 1)"},
+                    "turns": {"enum": ["ALTERNATE", "SIMULTANEOUS"]},
                 },
             },
-        })
+            "rounds": {"type": "integer", "description": "1~5"},
+            "params": {"anyOf": [_llm_params_schema(ps) for ps in param_schemas().values()]},
+            "texts": {
+                "type": "object", "additionalProperties": False,
+                "required": ["intro", "win", "lose", "round_start"],
+                "properties": {k: {"type": "string", "description": "60자 이하, 아이에게 읽어 줄 쉬운 반말"
+                                   + (" (없으면 빈 문자열)" if k == "round_start" else "")}
+                               for k in ("intro", "win", "lose", "round_start")},
+            },
+            "feedback": {
+                "type": "object", "additionalProperties": False, "required": ["on_event", "on_win", "on_lose"],
+                "properties": {"on_event": fb, "on_win": fb, "on_lose": fb},
+            },
+        },
+    }
     return {
         "type": "object",
         "additionalProperties": False,
         "required": ["rule", "explain"],
         "properties": {
-            "rule": {"anyOf": variants},
+            "rule": rule,
             "explain": {"type": "string", "description": "무엇을 골랐고 무엇을 바꿨는지 한국어 한 줄(80자 이하)"},
         },
     }
@@ -219,6 +220,8 @@ def normalize(raw: dict, players: int, balls: int) -> tuple[dict, list[str]]:
 
     ps = param_schemas()[gt]
     p_raw = raw.get("params") if isinstance(raw.get("params"), dict) else {}
+    if extra := set(p_raw) - set(ps["properties"]):  # another game's params (see llm_schema)
+        raise ValueError(f"params {sorted(extra)} do not belong to {gt}")
     params = {}
     for k, s in ps["properties"].items():
         v = p_raw.get(k, base["params"][k])
@@ -383,17 +386,17 @@ def set_client_factory(factory: Callable[[], Any] | None) -> None:
     _client_factory = factory or _default_client_factory
 
 
-def structured_call(client, system: str, content: str) -> dict:
-    """One Claude call with the rule JSON schema as structured output; returns the parsed JSON.
-    Shared by /rules/generate and /rules/edit."""
+def structured_call(client, system: str, content: str | list[dict], schema: dict | None = None) -> dict:
+    """One Claude call with a JSON schema (default: the rule schema) as structured output; returns the
+    parsed JSON. `content` is one user message or a whole conversation. Shared by generate, edit and chat."""
     resp = client.beta.messages.create(
         model=MODEL,
         max_tokens=8000,
         betas=[FALLBACK_BETA],
         fallbacks="default",  # server-side refusal fallback (Anthropic-recommended model per category)
         system=system,
-        output_config={"effort": "low", "format": {"type": "json_schema", "schema": llm_schema()}},
-        messages=[{"role": "user", "content": content}],
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema or llm_schema()}},
+        messages=[{"role": "user", "content": content}] if isinstance(content, str) else content,
     )
     u = getattr(resp, "usage", None)
     if u is not None and isinstance(getattr(u, "input_tokens", None), int):

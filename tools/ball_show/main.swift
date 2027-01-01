@@ -6,8 +6,11 @@ import Foundation
 let service = CBUUID(string: "12345678-1234-5678-1234-56789ABCDEF0")
 let eventId = CBUUID(string: "12345678-1234-5678-1234-56789ABCDEF1")
 let commandId = CBUUID(string: "12345678-1234-5678-1234-56789ABCDEF2")
+let audioId = CBUUID(string: "12345678-1234-5678-1234-56789ABCDEF3")
 let dir = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : NSTemporaryDirectory()
 let ballName = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "SmartBall-A"
+/// 이야기에 대답해 주는 서버 (show.sh가 앱에 적힌 주소를 넘겨 준다).
+let serverUrl = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "http://localhost:8000"
 
 struct RGB { var r = 0.0, g = 0.0, b = 0.0 }  // 눈에 보이는 밝기 0~1
 
@@ -117,7 +120,14 @@ func join2(_ a: Scene, _ b: Scene) -> Scene {
 final class Show: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
   var central: CBCentralManager!
   var ball: CBPeripheral?
-  var command: CBCharacteristic?
+  var command: CBCharacteristic?, audio: CBCharacteristic?
+  /// 공 없이 시험하기: 보낼 것을 기록만 한다.
+  let dry = ballName == "none"
+  /// 공이 알려 준 배터리 (%, 충전 중).
+  var battery: (Int, Bool)?
+  let talk = Talk()
+  private var orders: [Data] = []  // 보낼 명령 (소리보다 먼저)
+  private var sound: [Data] = [], soundAt = 0, soundFrom = Date(), packetSeconds = 0.0
   var nextId = 1, acks = 0, sent = 0
   var scene: Scene?, sceneName = "", startedAt = Date(), cueAt = 0
   var shown: (Int, Int, Int)?
@@ -140,16 +150,56 @@ final class Show: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
 
   func start() {
     log("START \(ballName)")
-    central = CBCentralManager(delegate: self, queue: .main)
+    if !dry { central = CBCentralManager(delegate: self, queue: .main) }
     Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in self?.tick() }
   }
 
   func send(_ body: String) {
-    guard let ball, let command, ball.state == .connected else { return }
-    ball.writeValue(Data("C,\(nextId),\(body)".utf8), for: command, type: .withoutResponse)
+    if dry { return body.hasPrefix("LED") ? () : log("DRY \(body)") }
+    guard ball?.state == .connected, command != nil else { return }
+    orders.append(Data("C,\(nextId),\(body)".utf8))
     nextId = nextId % 99 + 1
     sent += 1
+    pump()
   }
+
+  /// 공이 받을 수 있는 만큼만 보낸다. 소리는 2.5초만 앞서 보낸다 (공 안 자리는 약 5초).
+  func pump() {
+    guard let ball, ball.state == .connected, let command else { return }
+    while ball.canSendWriteWithoutResponse {
+      if !orders.isEmpty {
+        ball.writeValue(orders.removeFirst(), for: command, type: .withoutResponse)
+      } else if let audio, soundAt < sound.count,
+                Double(soundAt) * packetSeconds - Date().timeIntervalSince(soundFrom) < 2.5 {
+        ball.writeValue(sound[soundAt], for: audio, type: .withoutResponse)
+        soundAt += 1
+      } else {
+        return
+      }
+    }
+  }
+
+  func play(_ pcm: [Int16]) {
+    let max = min(182, ball?.maximumWriteValueLength(for: .withoutResponse) ?? 182)
+    sound = [Data([0])] + voicePackets(pcm, maxBytes: max) + [Data([2])]
+    soundAt = 0
+    soundFrom = Date()
+    packetSeconds = Double((max - 5) * 2) / voiceRate
+    if dry { return log("DRY 소리 묶음 \(sound.count)개") }
+    if audio == nil { log("NO_SPEAKER") }
+    pump()
+  }
+
+  /// 공의 소리를 바로 멈춘다.
+  func hush() {
+    guard soundAt > 0 else { return }
+    sound = [Data([0]), Data([2])]
+    soundAt = 0
+    soundFrom = Date()
+    pump()
+  }
+
+  func peripheralIsReady(toSendWriteWithoutResponse p: CBPeripheral) { pump() }
 
   func show(_ c: RGB) {
     func level(_ x: Double) -> Int { Int((pow(min(1, max(0, x)), 2.2) * 255).rounded()) }
@@ -167,19 +217,26 @@ final class Show: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
   }
 
   func tick() {
+    pump()
+    talk.tick()
     if let text = try? String(contentsOf: control, encoding: .utf8) {
       try? FileManager.default.removeItem(at: control)
       let name = text.trimmingCharacters(in: .whitespacesAndNewlines)
       if name == "quit" {
+        talk.close()
         stop()
         log("QUIT")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { exit(0) }
       } else if name == "stop" {
+        talk.close()
         stop()
         log("STOPPED")
-      } else if command == nil {
+      } else if command == nil, !dry {
         log("NOT_CONNECTED \(name)")
+      } else if talking(name) {
+        scene = nil
       } else if let make = scenes[name] {
+        talk.close()
         scene = make()
         sceneName = name
         startedAt = Date()
@@ -218,6 +275,26 @@ final class Show: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     }
   }
 
+  /// 이야기 촬영 명령이면 실행한다.
+  func talking(_ name: String) -> Bool {
+    let part = name.split(separator: ":", maxSplits: 1).map(String.init)
+    switch part[0] {
+    case "talk": talk.open()
+    case "greet": talk.greet()
+    case "event" where part.count > 1: event(part[1])  // 공이 보낸 것처럼 넣기 (시험용)
+    case "ear-test": talk.earTest()
+    case "speaker-test": talk.speakerTest()
+    case "loud-test": talk.loudTest()
+    case "voice-mac": talk.onMac = true
+    case "voice-ball": talk.onMac = false
+    case "say" where part.count > 1: talk.ask(part[1])  // 아이 말을 글로 대신 넣기
+    case "hear" where part.count > 1: talk.listen(file: URL(fileURLWithPath: part[1]))
+    default: return false
+    }
+    log("OK \(name)")
+    return true
+  }
+
   func event(_ line: String) {
     let f = line.split(separator: ",").map(String.init)
     if f.first == "A" {
@@ -226,6 +303,11 @@ final class Show: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
       return
     }
     log(line)
+    if f.first == "S", f.count > 4, let b = Int(f[3]), b >= 0 { battery = (b, f[4] == "1") }
+    if f.first == "E", f.count > 2 {
+      if f[2] == "SHK" { talk.shaken() }
+      if f[2] == "IMP" { talk.bumped() }
+    }
     guard f.first == "E", f.count > 2, let s = scene, s.reacts,
           Date().timeIntervalSince(startedAt) > 4 else { return }
     if f[2] == "SHK" {
@@ -279,20 +361,24 @@ final class Show: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     log(why)
     ball = nil
     command = nil
+    audio = nil
+    orders = []
+    sound = []
     scene = nil
     look()
   }
 
   func peripheral(_ p: CBPeripheral, didDiscoverServices error: Error?) {
-    for s in p.services ?? [] { p.discoverCharacteristics([eventId, commandId], for: s) }
+    for s in p.services ?? [] { p.discoverCharacteristics([eventId, commandId, audioId], for: s) }
   }
 
   func peripheral(_ p: CBPeripheral, didDiscoverCharacteristicsFor s: CBService, error: Error?) {
     for ch in s.characteristics ?? [] {
       if ch.uuid == eventId { p.setNotifyValue(true, for: ch) }
       if ch.uuid == commandId { command = ch }
+      if ch.uuid == audioId { audio = ch }
     }
-    if command != nil { log("READY") }
+    if command != nil { log("READY 소리=\(audio != nil) 한 번에=\(p.maximumWriteValueLength(for: .withoutResponse))") }
   }
 
   func peripheral(_ p: CBPeripheral, didUpdateValueFor ch: CBCharacteristic, error: Error?) {

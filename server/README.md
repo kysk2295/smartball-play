@@ -102,6 +102,7 @@ cd server
 |---|---|---|
 | `SMARTBALL_DB` | `server/data/smartball.db` | SQLite 파일 (테스트는 임시 파일) |
 | `SMARTBALL_AI_DAILY_LIMIT` | `50` | 기기당 하루 AI 횟수(만들기+고치기). `owner.ai_quota_day`가 있으면 그 기기만 그 값 |
+| `SMARTBALL_CHAT_DAILY_LIMIT` | `100` | 기기당 하루 이야기 횟수(공의 대답 수). 게임 만들기와 따로 센다 |
 | `SMARTBALL_AI_SERVER_DAILY_LIMIT` | `2000` | 서버 전체 하루 AI 횟수(비용 상한) |
 | `SMARTBALL_MIN_APP_VERSION` | `0.0.0` | `/v1/app-config`의 최소 앱 버전 |
 | `SMARTBALL_FEATURE_AR`, `SMARTBALL_FEATURE_AI` | `1` | `0`이면 기능 끄기 신호 |
@@ -118,6 +119,7 @@ cd server
 | `GET /v1/balls`, `PUT /v1/balls/<chip_id>`, `DELETE /v1/balls/<id>` | 공. 같은 기기+같은 chip_id면 같은 공(보낸 값만 갱신). 새 공이면 201 |
 | `GET /v1/catalog` | 기본 게임(`ETag`, `If-None-Match`가 같으면 304). `X-App-Version`이 `min_app_version`보다 낮으면 그 게임은 빠짐 |
 | `GET/POST /v1/games`, `PATCH/DELETE /v1/games/<id>` | 내 게임. 규칙 JSON을 키 정렬해 해시 → 같은 규칙이면 기존 id(200, `created:false`), 새로면 201. 목록은 즐겨찾기 먼저·최근 순. PATCH는 `title`(1~30자)·`favorite`. 지우기는 숨김(같은 규칙을 다시 저장하면 같은 id로 살아남) |
+| `POST /v1/chat` | 공이랑 이야기. `{lines:[{who, text}], battery?, charging?}` → `{reply, light, keep_light, buzz, action, game_request, source, chat_left}`. 말은 저장하지 않는다 |
 | `POST /v1/rules/generate` | `{request, players, balls, has_camera, profile_ids}` → `{rule, explain, source, quota_left}` |
 | `POST /v1/rules/edit` | `{rule, request, has_camera, profile_id?}` → `{rule, explain, changes, source, quota_left}` |
 | `POST /v1/rules/validate` | 스키마 + 의미 검사 |

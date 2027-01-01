@@ -8,4 +8,6 @@
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>LSUIElement</key><true/>
   <key>NSBluetoothAlwaysUsageDescription</key><string>영상 촬영용으로 스마트볼의 빛과 소리를 틀려고 블루투스를 씁니다.</string>
+  <key>NSMicrophoneUsageDescription</key><string>공과 이야기하는 영상을 찍는 동안 말을 듣습니다. 목소리는 이 맥 안에서 글자로 바꿉니다.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>공에게 한 말을 글자로 바꿉니다.</string>
 </dict></plist>

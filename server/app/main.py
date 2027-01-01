@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import __version__, api_v1, edit, generate, mats, rules, vision
+from . import __version__, api_v1, mats, rules, vision
 from .config import MODEL, offline_forced
 from .repo import get_repo
 
@@ -159,7 +159,8 @@ class GenerateRequest(BaseModel):
 
 @app.post("/rules/generate")
 def rules_generate(req: GenerateRequest):
-    out = generate.generate(req.request, req.players, req.balls, req.has_camera)
+    # no device id here: all callers share one daily limit, so this public URL can't run up the API bill
+    out = api_v1.generate_with_quota(api_v1.legacy_ctx(), req.request, req.players, req.balls, req.has_camera)
     log.info("generate source=%s game=%s request=%r", out.get("source"), out["rule"]["game_type"], req.request)
     return out
 
@@ -177,7 +178,7 @@ def rules_edit(req: EditRequest):
     if not check["ok"]:
         return api_error(400, "INVALID_RULE", "고칠 규칙이 올바르지 않아요. 게임을 다시 골라 줘요.",
                          errors=check["errors"])
-    out = edit.edit(req.rule, req.request, req.has_camera)
+    out = api_v1.edit_with_quota(api_v1.legacy_ctx(), req.rule, req.request, req.has_camera)
     log.info("edit source=%s game=%s changes=%d request=%r", out["source"], out["rule"]["game_type"],
              len(out["changes"]), req.request)
     return out

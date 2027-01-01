@@ -45,8 +45,13 @@ def ai_daily_limit() -> int:
     return _int_env("SMARTBALL_AI_DAILY_LIMIT", 50)
 
 
+def chat_daily_limit() -> int:
+    """Times the ball answers with AI per device per day. Counted apart from games, so chatting never uses them up."""
+    return _int_env("SMARTBALL_CHAT_DAILY_LIMIT", 100)
+
+
 def ai_server_daily_limit() -> int:
-    """All devices together per day (cost cap, backend.md §7)."""
+    """All devices together per day, games and chat (cost cap, backend.md §7)."""
     return _int_env("SMARTBALL_AI_SERVER_DAILY_LIMIT", 2000)
 
 

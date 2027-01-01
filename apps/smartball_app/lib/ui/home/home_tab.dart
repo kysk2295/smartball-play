@@ -7,6 +7,7 @@ import '../../protocol/messages.dart' show BallPower;
 import '../../services/app_state.dart';
 import '../look.dart';
 import '../system_states.dart';
+import '../talk/talk_screen.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'home_views.dart';
@@ -70,6 +71,14 @@ class _HomeTabState extends State<HomeTab> {
     }
   }
 
+  /// 공이랑 이야기. 게임을 하자고 하면 그 말로 바로 만든다.
+  Future<void> _talk() async {
+    unawaited(app.speech.stop());
+    final game = await Navigator.of(context).push<String>(
+        MaterialPageRoute(builder: (_) => const TalkScreen()));
+    if (game != null) await flow.generate(game);
+  }
+
   void _hideBattery() {
     _batteryTimer?.cancel();
     if (mounted) setState(() => _battery = null);
@@ -116,6 +125,7 @@ class _HomeTabState extends State<HomeTab> {
               onBallTab: () => goTab(3),
               onGamesTab: () => goTab(1),
               onType: () => showTypeSheet(context, flow),
+              onTalk: _talk,
             ),
           VoicePhase.listening => ListenView(flow: flow),
           VoicePhase.thinking => ThinkView(flow: flow),
@@ -182,20 +192,34 @@ class _HomeTabState extends State<HomeTab> {
 
 /// 글로 쓰기 (두 번 못 알아들었을 때도).
 Future<void> showTypeSheet(BuildContext context, VoiceFlow flow) async {
+  final text = await askText(context,
+      title: '어떤 놀이 하고 싶어?',
+      hint: '예) 폭탄 돌리기인데 더 빨리 터지게',
+      button: '게임 만들기');
+  if (text != null) {
+    flow.misses = 0;
+    await flow.generate(text);
+  }
+}
+
+/// 아래에서 올라오는 글쓰기 칸. 그냥 닫거나 비워 두면 null.
+Future<String?> askText(BuildContext context,
+    {required String title,
+    required String hint,
+    required String button}) async {
   final text = await showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (context) => const _TypeSheet(),
+    builder: (context) => _TypeSheet(title, hint, button),
   );
-  if (text != null && text.trim().isNotEmpty) {
-    flow.misses = 0;
-    await flow.generate(text.trim());
-  }
+  final t = text?.trim() ?? '';
+  return t.isEmpty ? null : t;
 }
 
 class _TypeSheet extends StatefulWidget {
-  const _TypeSheet();
+  const _TypeSheet(this.title, this.hint, this.button);
+  final String title, hint, button;
   @override
   State<_TypeSheet> createState() => _TypeSheetState();
 }
@@ -225,7 +249,7 @@ class _TypeSheetState extends State<_TypeSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('어떤 놀이 하고 싶어?', style: T.d(22)),
+            Text(widget.title, style: T.d(22)),
             const SizedBox(height: 12),
             TextField(
               controller: _c,
@@ -237,7 +261,7 @@ class _TypeSheetState extends State<_TypeSheet> {
               textInputAction: TextInputAction.done,
               onSubmitted: (v) => Navigator.pop(context, v),
               decoration: InputDecoration(
-                hintText: '예) 폭탄 돌리기인데 더 빨리 터지게',
+                hintText: widget.hint,
                 hintStyle: T.b(16, color: C.muted),
                 filled: true,
                 fillColor: C.panel2,
@@ -256,7 +280,7 @@ class _TypeSheetState extends State<_TypeSheet> {
             ),
             const SizedBox(height: 14),
             BigButton(
-              label: '게임 만들기',
+              label: widget.button,
               color: C.listen,
               textColor: const Color(0xFF06121F),
               height: 56,

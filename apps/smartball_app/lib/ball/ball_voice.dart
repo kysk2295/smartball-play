@@ -61,16 +61,18 @@ class Adpcm {
 
 /// 16 mm 스피커로 들리게 다듬는다. 이 스피커는 낮은 소리를 거의 못 내는데 목소리 힘은 대부분
 /// 낮은 쪽에 있다. 낮은 소리를 줄이고, 높은 소리를 키우고, 꼭대기를 자르지 않은 채 크기를 고르게 한다.
-/// 값은 작은 스피커와 방 소음을 흉내 내어, 알아듣기 점수(ESTOI)를 거의 지키면서 가장 큰 것으로 골랐다.
-/// 낮은 소리를 더 많이 빼면(600 Hz 3번) 커지지만 말을 알아듣기 어려워진다.
+/// 스피커 한도(1 W) 바로 아래인 약 0.95 W까지 쓴다. 못 내는 낮은 소리에 쓰던 힘을 높은 소리로 돌려,
+/// 모의로 전(0.56 W)보다 귀에 6 dB 크고, 소음을 섞어도 말 알아듣기는 그대로였다. 진짜 공에서 잘 들림을 확인.
+/// 맥 촬영 도구(tools/ball_show/voice.swift)와 같은 값이다.
 Int16List forSmallSpeaker(Int16List pcm) {
   final n = pcm.length;
   final y = Float64List(n);
   for (var i = 0; i < n; i++) {
     y[i] = pcm[i] / 32768;
   }
-  _highPass(y, 500, (v, h) => h);
-  _highPass(y, 2000, (v, h) => v + 3 * h);
+  _highPass(y, 800, (v, h) => h);
+  _highPass(y, 800, (v, h) => h);
+  _highPass(y, 2000, (v, h) => v + 8 * h);
   // 위상을 흩어 뾰족한 꼭대기를 낮춘다. 귀에는 같은 소리로 들린다.
   for (var k = 0; k < 4; k++) {
     _spread(y, 900);
@@ -89,9 +91,9 @@ Int16List forSmallSpeaker(Int16List pcm) {
     y[i] = v * g;
   }
 
-  // 꼭대기가 오기 직전에 미리 줄인다. 최대 음량: 배터리로는 앰프가 꼭대기를 조금 자른다.
-  // 덜 거칠게 하려면 0.8로 (앰프가 안 잘리는 크기, 약 2 dB 작아짐).
-  const ceiling = 1.0, look = 12, recover = 0.05;
+  // 꼭대기가 오기 직전에 미리 줄인 뒤, 다시 키워 남은 꼭대기를 자른다.
+  // 덜 거칠게 하려면 drive를 1로 (약 0.5 W). 더 키우면 스피커 한도를 넘는다.
+  const ceiling = 1.0, look = 12, recover = 0.05, drive = 2.84;
   final hold = Float64List(n + look);
   var g = 1.0;
   for (var i = 0; i < n + look; i++) {
@@ -110,7 +112,8 @@ Int16List forSmallSpeaker(Int16List pcm) {
   }
   for (var i = 0; i < n; i++) {
     sum += hold[i + look];
-    out[i] = (y[i] * sum / (look + 1) * 32767).round().clamp(-32767, 32767);
+    out[i] =
+        (drive * y[i] * sum / (look + 1) * 32767).round().clamp(-32767, 32767);
     sum -= hold[i];
   }
   return out;

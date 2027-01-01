@@ -23,6 +23,52 @@ class GeneratedRule {
   final int? quotaLeft;
 }
 
+/// 공과 주고받은 말 한 줄.
+class TalkLine {
+  const TalkLine(this.child, this.text);
+
+  /// 아이가 한 말이면 true, 공이 한 말이면 false.
+  final bool child;
+  final String text;
+}
+
+/// `/chat`: 공이 할 말과 할 일.
+class TalkAnswer {
+  const TalkAnswer(
+      {required this.reply,
+      this.light = 'yellow',
+      this.keepLight = false,
+      this.buzz = false,
+      this.end = false,
+      this.gameRequest});
+  final String reply;
+
+  /// red · orange · yellow · green · blue · purple · pink · white · rainbow · off
+  final String light;
+
+  /// 아이가 부탁한 빛: 말이 끝나도 그대로 둔다.
+  final bool keepLight;
+  final bool buzz;
+
+  /// 이야기를 마친다.
+  final bool end;
+
+  /// 이 말로 게임을 만든다.
+  final String? gameRequest;
+
+  factory TalkAnswer.fromJson(Map<String, dynamic> j) {
+    final game = (j['game_request'] as String?)?.trim() ?? '';
+    return TalkAnswer(
+      reply: j['reply'] as String,
+      light: (j['light'] as String?) ?? 'yellow',
+      keepLight: j['keep_light'] == true,
+      buzz: j['buzz'] == true,
+      end: j['action'] == 'end',
+      gameRequest: j['action'] == 'make_game' && game.isNotEmpty ? game : null,
+    );
+  }
+}
+
 /// 서버에 닿지 못함 (Wi-Fi·주소 문제).
 class OfflineException implements Exception {
   OfflineException(this.cause);
@@ -270,6 +316,23 @@ class ApiClient implements VisionJudge {
       MatDef.fromJson(await getJson('/mats/$id.json'));
 
   Uri matPdf(String id) => u('/mats/$id.pdf');
+
+  /// 공이랑 이야기. [lines]는 오래된 말부터, 마지막은 아이 말.
+  Future<TalkAnswer> talk(List<TalkLine> lines,
+      {int? battery, bool? charging}) async {
+    final j = await postJson(
+        '/chat',
+        {
+          'lines': [
+            for (final l in lines)
+              {'who': l.child ? 'child' : 'ball', 'text': l.text}
+          ],
+          if (battery != null) 'battery': battery,
+          if (charging != null) 'charging': charging,
+        },
+        timeout: const Duration(seconds: 25));
+    return TalkAnswer.fromJson(j);
+  }
 
   /// 말로 게임 만들기. 서버가 준 규칙도 앱에서 다시 검사한다.
   Future<GeneratedRule> generateRule(String request,

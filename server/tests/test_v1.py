@@ -328,6 +328,32 @@ def test_quota_exhaustion_goes_offline(c, fake_llm, monkeypatch):
     assert {(r["tokens_in"], r["tokens_out"]) for r in rows if r["source"] != "quota"} == {(321, 123)}
 
 
+def test_old_rules_endpoints_share_one_quota(c, fake_llm, monkeypatch):
+    monkeypatch.setenv("SMARTBALL_AI_DAILY_LIMIT", "2")
+    body = {"request": "흔들기 엄청 빨리"}
+    r1 = c.post("/rules/generate", json=body).json()
+    assert r1["source"] == "llm" and r1["quota_left"] == 1
+    # a made-up X-Device-Id does not give the old endpoints a fresh quota
+    r2 = c.post("/rules/edit", json={"rule": r1["rule"], "request": "더 길게"}, headers=H()).json()
+    assert r2["source"] == "ai" and r2["quota_left"] == 0
+    r3 = c.post("/rules/generate", json=body, headers=H(DEV_B)).json()
+    assert r3["source"] == "offline" and r3["quota_exceeded"] and "AI 사용 횟수" in r3["explain"]
+    r4 = c.post("/rules/edit", json={"rule": r1["rule"], "request": "더 빨리"}).json()
+    assert r4["source"] == "offline" and r4["quota_exceeded"] and r4["changes"]
+    assert fake_llm.calls == 2
+    # the app's own quota is untouched, and no header can name the shared owner
+    assert c.get("/v1/me", headers=H()).json()["quota_left"] == 2
+    assert c.get("/v1/me", headers=H("_legacy_rules")).json()["error"] == "BAD_DEVICE_ID"
+
+
+def test_old_rules_endpoints_obey_server_wide_quota(c, fake_llm, monkeypatch):
+    monkeypatch.setenv("SMARTBALL_AI_SERVER_DAILY_LIMIT", "1")
+    assert c.post("/rules/generate", json={"request": "흔들기"}).json()["source"] == "llm"
+    assert c.post("/v1/rules/generate", json={"request": "흔들기"}, headers=H()).json()["quota_exceeded"]
+    assert c.post("/rules/generate", json={"request": "흔들기"}).json()["quota_exceeded"]
+    assert fake_llm.calls == 1
+
+
 def test_quota_resets_next_seoul_day(c, monkeypatch):
     monkeypatch.setenv("SMARTBALL_AI_DAILY_LIMIT", "1")
     freeze_time(monkeypatch, "2026-11-09T14:30:00Z")  # 23:30 in Seoul

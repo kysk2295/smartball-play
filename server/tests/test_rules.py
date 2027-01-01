@@ -161,7 +161,12 @@ def _walk(s, path="$"):
 
 def test_llm_schema_is_structured_output_subset():
     s = generate.llm_schema()
-    assert len(s["properties"]["rule"]["anyOf"]) == 10
+    rule = s["properties"]["rule"]["properties"]
+    assert set(rule["game_type"]["enum"]) == set(rules.GAME_TYPES)
+    shapes = {frozenset(v["properties"]) for v in rule["params"]["anyOf"]}
+    assert shapes == {frozenset(p["properties"]) for p in generate.param_schemas().values()}
+    # 17.7k chars got a 400 "compiled grammar is too large" from the real API; 4.6k is accepted (2027-01-01)
+    assert len(json.dumps(s, ensure_ascii=False)) < 6000
     for path, node in _walk(s):
         if isinstance(node, dict):
             for bad in ("if", "then", "else", "minimum", "maximum", "minLength", "maxLength",
@@ -170,6 +175,13 @@ def test_llm_schema_is_structured_output_subset():
             if node.get("type") == "object":
                 assert node.get("additionalProperties") is False, path
     json.dumps(s)  # serialisable
+
+
+def test_params_of_another_game_rejected():
+    raw = copy.deepcopy(EXAMPLES["target-roll"])
+    raw["params"] = EXAMPLES["goal"]["params"]  # both have "mat"
+    with pytest.raises(ValueError, match="do not belong"):
+        generate.normalize(raw, 2, 1)
 
 
 def test_system_prompt_mentions_all_games():

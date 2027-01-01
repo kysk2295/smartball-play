@@ -64,7 +64,7 @@ erDiagram
 | `session` | id(앱이 만든 UUID), device_id, game_ref(catalog:id · mine:id), title, game_type, mode, rounds, started_at, ended_at, ball_ids, app_version | 한 판. id를 앱이 만들어 재전송해도 중복 안 됨 |
 | `session_player` | session_id, slot, profile_id(없으면 null + name), score, result(WIN·LOSE·DRAW·NONE), metric_key, metric_value, metric_unit, higher_is_better | 사람별 결과 |
 | `best` | profile_id, game_type, metric_key, value, unit, higher_is_better, session_id, at | 닉네임별 최고 기록 |
-| `ai_request` | id, device_id, profile_id, kind(generate·edit), request_text, result_game_type, source, tokens_in, tokens_out, ms, created_at | AI 사용량. request_text는 30일 뒤 지움 |
+| `ai_request` | id, device_id, profile_id, kind(generate·edit·chat), request_text(chat은 비워 둔다), result_game_type, source, tokens_in, tokens_out, ms, created_at | AI 사용량. request_text는 30일 뒤 지움 |
 
 - 모든 데이터는 `device_id`로 나뉜다. API는 헤더의 기기 것만 읽고 쓴다.
 - 시간은 UTC 저장, "오늘"은 Asia/Seoul 기준.
@@ -115,8 +115,13 @@ erDiagram
 | `POST /v1/rules/generate` | `{request, players, balls, has_camera, profile_ids}` → `{rule, explain, source, quota_left}` |
 | `POST /v1/rules/edit` | `{rule, request, has_camera}` → `{rule, explain, changes:[{field, from, to}], source, quota_left}` |
 | `POST /v1/rules/validate` | 스키마 + 의미 검사 |
+| `POST /v1/chat` | 공이랑 이야기. `{lines:[{who: child·ball, text}], battery?, charging?}` → `{reply, light, keep_light, buzz, action, game_request, source, chat_left}` |
 
 - **사용량 제한**: 기기당 하루 50번(설정값). 넘으면 오프라인 대체 규칙으로 답하고 `quota_left: 0`.
+- **이야기(`/v1/chat`)는 따로 센다**: 기기당 하루 100번(`SMARTBALL_CHAT_DAILY_LIMIT`). 게임 만들기 횟수를 쓰지 않는다. 서버 전체 한도에는 함께 들어간다.
+  - 주고받은 말은 앱이 들고 있다가 매번 보낸다. 서버는 **저장하지도, 기록(로그)에 남기지도 않는다.** 마지막 줄이 아이 말이 아니면 400 `NO_CHILD_LINE`.
+  - `light`: red·orange·yellow·green·blue·purple·pink·white·rainbow·off. `keep_light`면 아이가 부탁한 빛이라 말이 끝나도 그대로 둔다. `buzz`면 한 번 떤다.
+  - `action`: none · make_game(`game_request`로 게임 만들기를 시작) · end(이야기 끝).
 - 위험한 요청(사람을 향해 던지기 등)은 가장 가까운 안전한 게임으로 바꾸고 설명 (v1과 같음).
 - AI에는 **말한 글자와 인원·공 수만** 보낸다. 닉네임은 보내지 않는다.
 

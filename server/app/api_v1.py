@@ -17,7 +17,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 
-from . import __version__, config, edit, generate, mats, rules, vision
+from . import __version__, chat, config, edit, generate, mats, rules, vision
 from .config import MODEL, offline_forced
 from .repo import Repo, get_repo
 from .timeutil import fmt, now_s, parse, today_range, utcnow, week_range
@@ -30,6 +30,9 @@ MAX_IMAGE_BYTES = 20 * 1024 * 1024
 MAX_TRACK_BYTES = 4 * 1024 * 1024
 DEVICE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$")
 ID_RE = r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+# The old /rules/* endpoints have no device id, so all their callers share this one owner row and its
+# daily AI limit. DEVICE_RE rejects a leading "_", so no X-Device-Id header can name it.
+LEGACY_DEVICE = "_legacy_rules"
 # metrics where a smaller number is better (backend.md §5-7 / spec v1 table)
 LOWER_IS_BETTER = {"delivery_s", "closest_mm", "throws_to_bingo"}
 
@@ -70,19 +73,32 @@ def device(x_device_id: str | None = Header(None, alias="X-Device-Id")) -> Ctx:
     return Ctx(repo, did, repo.touch_owner(did, now_s()))
 
 
+def legacy_ctx() -> Ctx:
+    """Shared context of the old /rules/generate and /rules/edit endpoints (main.py)."""
+    repo = get_repo()
+    return Ctx(repo, LEGACY_DEVICE, repo.touch_owner(LEGACY_DEVICE, now_s()))
+
+
 # ---------------------------------------------------------------- AI quota
 def quota(ctx: Ctx) -> dict:
     limit = ctx.owner.get("ai_quota_day")
     limit = config.ai_daily_limit() if limit is None else int(limit)
     _, start, _ = today_range()
-    used = ctx.repo.count_ai(start, ctx.device_id)
+    used = ctx.repo.count_ai(start, ctx.device_id, chat=False)
     left = max(0, limit - used)
     if ctx.repo.count_ai(start) >= config.ai_server_daily_limit():
         left = 0
     return {"quota_left": left, "daily_limit": limit, "used_today": used}
 
 
-def _log_ai(ctx: Ctx, kind: str, text: str, out: dict, source: str, ms: float, profile_id: str | None) -> None:
+def chat_left(ctx: Ctx) -> int:
+    _, start, _ = today_range()
+    if ctx.repo.count_ai(start) >= config.ai_server_daily_limit():
+        return 0
+    return max(0, config.chat_daily_limit() - ctx.repo.count_ai(start, ctx.device_id, chat=True))
+
+
+def _log_ai(ctx: Ctx, kind: str, text: str | None, out: dict, source: str, ms: float, profile_id: str | None) -> None:
     u = generate.last_usage() or {}
     ctx.repo.insert_ai_request({
         "id": new_id(), "device_id": ctx.device_id, "profile_id": profile_id, "kind": kind,
@@ -362,20 +378,42 @@ def _first_profile(ctx: Ctx, ids: list[str]) -> str | None:
     return None
 
 
-@router.post("/rules/generate")
-def v1_generate(req: GenerateV1, ctx: Ctx = Depends(device)):
-    # only the words and the counts go to the AI; nicknames never do (backend.md §5-5)
-    pid = _first_profile(ctx, req.profile_ids)
+def generate_with_quota(ctx: Ctx, request: str, players: int, balls: int, has_camera: bool,
+                        profile_id: str | None = None) -> dict:
+    """Every endpoint that makes a rule goes through here: over the daily limit -> offline rule, no Claude call."""
     generate.reset_usage()
     t0 = time.perf_counter()
     if quota(ctx)["quota_left"] <= 0:
-        out, logged = generate.offline_rule(req.request, req.players, req.balls, req.has_camera, "quota"), "quota"
+        out, logged = generate.offline_rule(request, players, balls, has_camera, "quota"), "quota"
         out["quota_exceeded"] = True
     else:
-        out = generate.generate(req.request, req.players, req.balls, req.has_camera)
+        out = generate.generate(request, players, balls, has_camera)
         logged = out.get("source")
-    _log_ai(ctx, "generate", req.request, out, logged, (time.perf_counter() - t0) * 1000, pid)
+    _log_ai(ctx, "generate", request, out, logged, (time.perf_counter() - t0) * 1000, profile_id)
     out["quota_left"] = quota(ctx)["quota_left"]
+    return out
+
+
+def edit_with_quota(ctx: Ctx, rule: dict, request: str, has_camera: bool, profile_id: str | None = None) -> dict:
+    """Same as generate_with_quota for edits; `rule` must already be validated."""
+    generate.reset_usage()
+    t0 = time.perf_counter()
+    if quota(ctx)["quota_left"] <= 0:
+        out, logged = edit.offline_edit(rule, request, has_camera, "quota"), "quota"
+        out["quota_exceeded"] = True
+    else:
+        out = edit.edit(rule, request, has_camera)
+        logged = out.get("source")
+    _log_ai(ctx, "edit", request, out, logged, (time.perf_counter() - t0) * 1000, profile_id)
+    out["quota_left"] = quota(ctx)["quota_left"]
+    return out
+
+
+@router.post("/rules/generate")
+def v1_generate(req: GenerateV1, ctx: Ctx = Depends(device)):
+    # only the words and the counts go to the AI; nicknames never do (backend.md §5-5)
+    out = generate_with_quota(ctx, req.request, req.players, req.balls, req.has_camera,
+                              _first_profile(ctx, req.profile_ids))
     log.info("v1 generate device=%s source=%s game=%s left=%d", ctx.device_id[:8], out["source"],
              out["rule"]["game_type"], out["quota_left"])
     return out
@@ -386,17 +424,39 @@ def v1_edit(req: EditV1, ctx: Ctx = Depends(device)):
     check = rules.validate(req.rule)
     if not check["ok"]:
         raise ApiError(400, "INVALID_RULE", "고칠 규칙이 올바르지 않아요. 게임을 다시 골라 줘요.", errors=check["errors"])
-    pid = _first_profile(ctx, [req.profile_id] if req.profile_id else [])
+    return edit_with_quota(ctx, req.rule, req.request, req.has_camera,
+                           _first_profile(ctx, [req.profile_id] if req.profile_id else []))
+
+
+# ---------------------------------------------------------------- talking with the ball
+class ChatLine(BaseModel):
+    who: Literal["child", "ball"]
+    text: str = Field(..., max_length=300)
+
+
+class ChatV1(BaseModel):
+    lines: list[ChatLine] = Field(..., min_length=1, max_length=24, description="오래된 말부터, 마지막은 아이 말")
+    battery: int | None = Field(None, ge=0, le=100)
+    charging: bool | None = None
+
+
+@router.post("/chat")
+def v1_chat(req: ChatV1, ctx: Ctx = Depends(device)):
+    """One answer from the ball. What the child said is neither stored nor logged, only counts and timing."""
+    lines = [ln.model_dump() for ln in req.lines]
+    if lines[-1]["who"] != "child" or not lines[-1]["text"].strip():
+        raise ApiError(400, "NO_CHILD_LINE", "무슨 말인지 못 들었어. 다시 말해 줄래?")
     generate.reset_usage()
     t0 = time.perf_counter()
-    if quota(ctx)["quota_left"] <= 0:
-        out, logged = edit.offline_edit(req.rule, req.request, req.has_camera, "quota"), "quota"
-        out["quota_exceeded"] = True
+    if chat_left(ctx) <= 0:
+        out = chat.offline_chat(lines[-1]["text"], "quota")
     else:
-        out = edit.edit(req.rule, req.request, req.has_camera)
-        logged = out.get("source")
-    _log_ai(ctx, "edit", req.request, out, logged, (time.perf_counter() - t0) * 1000, pid)
-    out["quota_left"] = quota(ctx)["quota_left"]
+        out = chat.chat(lines, req.battery, req.charging)
+    ms = (time.perf_counter() - t0) * 1000
+    _log_ai(ctx, "chat", None, {}, out["source"], ms, None)
+    out["chat_left"] = chat_left(ctx)
+    log.info("v1 chat device=%s source=%s action=%s left=%d %.0fms", ctx.device_id[:8], out["source"],
+             out["action"], out["chat_left"], ms)
     return out
 
 

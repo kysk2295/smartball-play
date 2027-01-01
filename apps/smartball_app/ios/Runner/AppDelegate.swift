@@ -19,6 +19,11 @@ import UIKit
     FlutterMethodChannel(name: "smartball/voice", binaryMessenger: flutterEngine.binaryMessenger)
       .setMethodCallHandler { [voice] call, result in
         if call.method == "voice" { return result(voice.voiceLabel) }
+        if call.method == "awake" {
+          // Talking needs no touch, so iOS would lock the screen and cut the conversation.
+          UIApplication.shared.isIdleTimerDisabled = (call.arguments as? Bool) ?? false
+          return result(nil)
+        }
         guard call.method == "synth", let text = call.arguments as? String else {
           return result(FlutterMethodNotImplemented)
         }
