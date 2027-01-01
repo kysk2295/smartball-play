@@ -1,9 +1,9 @@
 # SmartBallPhase4Game — 명세 v1 펌웨어
 
 [명세 v1 §1 BLE](../../docs/spec/README.md)을 그대로 구현한 공 펌웨어다. 공은 동작 이벤트만 보내고, 게임 진행은 앱이 한다.
-보드: Seeed XIAO nRF52840 Sense. 펌웨어 버전 `4.1.1`.
+보드: Seeed XIAO nRF52840 Sense. 펌웨어 버전 `4.2.0`.
 
-> 상태 (2026-11-09): 컴파일과 PC 단위 테스트까지 했다. **실제 보드에 올려 본 적은 아직 없다.** 아래 "벤치 테스트" 순서대로 확인하고 기준값을 조정한다.
+> 상태 (2027-01-01): 실제 공(A)에 올려 쓰고 있다. 새로 만든 공은 아래 "벤치 테스트" 순서대로 확인하고 기준값을 조정한다.
 
 ## 파일
 
@@ -44,7 +44,7 @@ arduino-cli upload  --fqbn Seeeduino:nrf52:xiaonRF52840Sense -p /dev/cu.usbmodem
 |---|---|
 | `-DSB_BALL_ID_B` | 공 B: 이름 `SmartBall-B`, CAPTURE 색 청록(0,255,255). 없으면 공 A(`SmartBall-A`, 자홍 255,0,255) |
 | `-DSB_STREAM_RAW=1` | 시리얼로 6축 원시값 CSV를 100Hz로 출력(`tools/capture_imu.py`와 같은 8열). 이벤트도 계속 나옴 |
-| `-DSB_READ_BATTERY=1` | 배터리 %를 읽어 `S`에 넣음(P0.14 LOW + P0.31 ADC, 3.3V=0% ~ 4.2V=100% 직선). 기본은 끔 → `-1` |
+| `-DSB_READ_BATTERY=1` | 배터리 %를 읽어 `S`에 넣음(P0.14 LOW + P0.31 ADC, 전압을 %로 바꾸는 표는 `Battery.cpp`). 기본은 켬. `0`으로 끄면 `-1` |
 
 예: 공 B + 원시값 출력
 
