@@ -98,6 +98,35 @@ AI는 이 열 가지를 바탕으로 시간, 횟수, 이야기를 바꿉니다. 
 | 전원 | 400 mAh 리튬 폴리머 배터리, Qi 무선 충전 |
 | 껍데기와 받침대 | 흰색 PLA로 3D 출력. 위아래 반구를 돌려서 닫습니다 |
 
+### 회로도
+
+<p align="center"><img src="docs/readme/circuit.png" width="100%" alt="SmartBall 전체 회로도: XIAO 보드에 무선 충전, 배터리, LED 띠, 진동 드라이버, 앰프가 이어진 그림"></p>
+
+### 만들면서 찍은 사진
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/readme/inside_all.jpg" width="100%" alt="스피커, 앰프, 진동 드라이버, LED 스위치 기판, XIAO 보드가 선으로 이어져 있고 배터리가 흰 통에 들어 있는 사진"></td>
+    <td width="33%" align="center"><img src="docs/readme/inside_core.jpg" width="100%" alt="검은 통 안의 XIAO 보드와 둥근 진동 모터 사진"></td>
+    <td width="33%" align="center"><img src="docs/readme/part_haptic.jpg" width="100%" alt="파란색 DRV2605L 기판에 선 여섯 가닥을 납땜한 사진"></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">닫기 전의 전체 모습</td>
+    <td width="33%" align="center">통 안의 XIAO 보드와 진동 모터</td>
+    <td width="33%" align="center">진동 드라이버 DRV2605L</td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="docs/readme/part_speaker_motor.jpg" width="100%" alt="검은 테를 두른 둥근 스피커와 그보다 작은 코인 진동 모터 사진"></td>
+    <td width="33%" align="center"><img src="docs/readme/part_led_switch.jpg" width="100%" alt="만능기판 뒷면에 직접 납땜한 LED 스위치 회로 사진"></td>
+    <td width="33%" align="center"><img src="docs/readme/part_charging.jpg" width="100%" alt="큰 송신 코일과 기판, 작은 수신 코일과 기판을 책상에 펼친 사진"></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">스피커(위)와 진동 모터(아래)</td>
+    <td width="33%" align="center">만능기판에 납땜한 LED 스위치</td>
+    <td width="33%" align="center">무선 충전 송신부(오른쪽)와 수신부(왼쪽)</td>
+  </tr>
+</table>
+
 ## 어떻게 움직이나요
 
 ```mermaid
