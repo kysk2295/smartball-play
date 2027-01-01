@@ -33,8 +33,8 @@
 말을 걸면 공이 대답합니다. 궁금한 것을 묻고, 수수께끼를 풀고, "무지개색으로 빛나 봐"라고 부탁할 수 있습니다.
 
 <p align="center">
-  <a href="docs/readme/talk.mp4"><img src="docs/readme/talk.webp" width="48%" alt="공을 흔들자 공이 인사하고, 수수께끼를 내 달라고 하자 보라색으로 생각한 뒤 수수께끼를 내는 영상. 자막이 있습니다."></a><br>
-  <a href="docs/readme/talk.mp4">소리 있는 영상 (20초)</a>
+  <img src="docs/readme/talk.webp" width="48%" alt="공을 흔들자 공이 인사하고, 수수께끼를 내 달라고 하자 보라색으로 생각한 뒤 수수께끼를 내는 영상. 자막이 있습니다."><br>
+  <a href="docs/readme/talk.mp4?raw=true">소리 있는 영상 내려받기 (20초, 1.6 MB)</a>
 </p>
 
 | 공의 빛 | 뜻 |
