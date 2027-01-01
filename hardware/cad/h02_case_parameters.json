@@ -1,0 +1,106 @@
+{
+  "revision": "H0.2",
+  "unit": "mm",
+  "status": "UNPOWERED_LAYOUT_STUDY_NOT_RELEASED_FOR_ASSEMBLY",
+  "layout": "B_stacked_magnetic",
+  "ball_diameter_mm": 100.0,
+  "ball_diameter_candidates_mm": [
+    100.0,
+    120.0,
+    140.0
+  ],
+  "assumed_skin_mm": 4.0,
+  "assumed_liner_mm": 8.0,
+  "board_envelope_mm": [
+    23.0,
+    18.4,
+    6.5
+  ],
+  "battery_mm": [
+    32.0,
+    20.0,
+    5.0
+  ],
+  "battery_foam_mm": 1.0,
+  "battery_swell_gap_mm": 1.0,
+  "battery_rib_mm": [
+    1.2,
+    3.0
+  ],
+  "jst_bay_mm": [
+    9.0,
+    8.0,
+    5.0
+  ],
+  "motor_mm": [
+    10.0,
+    2.7
+  ],
+  "magnet_connector_mm": [
+    16.0,
+    5.0,
+    6.0
+  ],
+  "connector_holder_radius_mm": 12.0,
+  "connector_holder_back_x_mm": 41.0,
+  "wall_mm": 2.4,
+  "floor_mm": 2.4,
+  "lid_mm": 2.4,
+  "side_clearance_mm": 0.3,
+  "end_gutter_mm": 2.0,
+  "side_gutter_mm": 6.0,
+  "shelf_mm": 2.0,
+  "shelf_ledge_mm": 2.0,
+  "board_rim_mm": [
+    1.2,
+    1.6
+  ],
+  "board_to_motor_gap_mm": 1.5,
+  "headroom_mm": 2.5,
+  "outer_vertical_radius_mm": 5.0,
+  "outer_edge_radius_mm": 1.5,
+  "boss_radius_mm": 3.0,
+  "boss_inset_mm": 4.0,
+  "screw_clearance_diameter_mm": 2.4,
+  "min_screw_to_cell_mm": 1.5,
+  "usb_passage_mm": [
+    12.0,
+    7.0
+  ],
+  "wire_port_mm": [
+    5.0,
+    3.5
+  ],
+  "pigtail_slot_mm": [
+    8.0,
+    4.0
+  ],
+  "counterweight_mm": [
+    8.0,
+    8.0,
+    5.0
+  ],
+  "counterweight_cup_wall_mm": 1.2,
+  "mass_estimates_g": {
+    "board": 3.0,
+    "battery": 5.0,
+    "motor": 1.0,
+    "jst": 0.5,
+    "connector": 1.5
+  },
+  "petg_density_g_cm3": 1.27,
+  "petg_effective_fill": 0.6,
+  "brass_density_g_cm3": 8.5,
+  "provenance": {
+    "battery_mm": "502030 class cell incl. PCM, typical listing values. NOT a selected part number; replace with datasheet/measured values.",
+    "magnet_connector_mm": "Provisional 2-pin magnetic charging socket envelope (width x height x depth). No product selected.",
+    "jst_bay_mm": "JST-PH 2.0 2-pin housing + mated plug + wire bend allowance, estimated.",
+    "motor_mm": "Typical 10 mm coin vibration motor (diameter, thickness), not selected.",
+    "board_envelope_mm": "Same conservative placeholder as H0.1; actual Sense board NOT measured.",
+    "side_clearance_mm": "0.3 mm assumed until fit coupons are printed on the school printer.",
+    "mass_estimates_g": "Rough planning values, not weighed.",
+    "petg_effective_fill": "Assumed walls+infill mass fraction for estimating printed part mass.",
+    "all_other_dimensions": "Design proposals, not measured dimensions, safety requirements or manufacturing tolerances.",
+    "counterweight_mm": "Brass block pocket (Y x Z x X). Sized from the planning mass estimate to bring the X centre of mass near the ball centre; re-size after weighing."
+  }
+}

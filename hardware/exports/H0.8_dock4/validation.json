@@ -1,0 +1,91 @@
+{
+  "revision": "H0.8 dock 4",
+  "status": "FIT_NOT_VERIFIED_ON_REAL_PARTS",
+  "problems": [],
+  "overlap_mm3": {
+    "base / seat": 0.0,
+    "base / stop": 0.0,
+    "base / tx_ferrite": 0.0,
+    "base / tx_winding": 0.0,
+    "base / tx_lead": 0.0,
+    "base / tx_board": 0.0,
+    "base / tx_usb": 0.0,
+    "base / tx_chips": 0.0,
+    "base / shell_bottom": 0.0,
+    "base / shell_top": 0.0,
+    "seat / stop": 0.0,
+    "seat / tx_ferrite": 0.0,
+    "seat / tx_winding": 0.0,
+    "seat / tx_lead": 0.0,
+    "seat / tx_board": 0.0,
+    "seat / tx_usb": 0.0,
+    "seat / tx_chips": 0.0,
+    "seat / shell_bottom": 0.0,
+    "seat / shell_top": 0.0,
+    "stop / tx_ferrite": 0.0,
+    "stop / tx_winding": 0.0,
+    "stop / tx_lead": 0.0,
+    "stop / tx_board": 0.0,
+    "stop / tx_usb": 0.0,
+    "stop / tx_chips": 0.0,
+    "stop / shell_bottom": 0.0,
+    "stop / shell_top": 0.0,
+    "tx_ferrite / shell_bottom": 0.0,
+    "tx_ferrite / shell_top": 0.0,
+    "tx_winding / shell_bottom": 0.0,
+    "tx_winding / shell_top": 0.0,
+    "tx_lead / shell_bottom": 0.0,
+    "tx_lead / shell_top": 0.0,
+    "tx_board / shell_bottom": 0.0,
+    "tx_board / shell_top": 0.0,
+    "tx_usb / shell_bottom": 0.0,
+    "tx_usb / shell_top": 0.0,
+    "tx_chips / shell_bottom": 0.0,
+    "tx_chips / shell_top": 0.0,
+    "base / ferrite D44.8": 0.0,
+    "base / ferrite D50.0": 0.0
+  },
+  "coil_to_coil_gap_mm": 2.5,
+  "gap_with_old_coil_holder_mm": 3.64,
+  "ball_bottom_above_table_mm": 12.9,
+  "size_mm": [
+    80.0,
+    79.0,
+    27.5
+  ],
+  "usb_wall_mm": 1.4,
+  "snap_overlap_mm": 0.25,
+  "seat_min_floor_mm": 4.58,
+  "seat_over_lead_groove_mm": -1.78,
+  "fin_strain_pct": {
+    "D47.0": 0.89,
+    "D50.0": 2.01
+  },
+  "levels_mm": {
+    "under": -50.4,
+    "ferrite_bottom": -53.9,
+    "shelf": -54.7,
+    "floor_top": -60.9,
+    "table": -62.9,
+    "plug_top": -47.4,
+    "tx_front": -49.3
+  },
+  "stop_slot_y_mm": [
+    -4.97,
+    -7.97,
+    -10.97,
+    -13.97,
+    -16.97
+  ],
+  "pcb_front_y_mm": 36.2,
+  "board_length_range_mm": [
+    40.3,
+    52.3
+  ],
+  "fin_arm_mm": 12.7,
+  "volume_cm3": {
+    "dock2_base": 20.5,
+    "dock2_seat": 35.6,
+    "dock2_stop": 0.1
+  }
+}

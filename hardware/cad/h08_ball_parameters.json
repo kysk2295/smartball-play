@@ -1,0 +1,20 @@
+{
+  "base_parameters": "h07_ball_parameters.json",
+  "revision": "H0.8",
+  "status": "UNPOWERED_LAYOUT_STUDY_NOT_RELEASED_FOR_ASSEMBLY",
+  "rigid_shell_wall_mm": 2.0,
+  "rigid_rib_mm": 2.0,
+  "rigid_rib_angles_deg": [30, 160, 280],
+  "rigid_equator_flange_mm": [44.5, 4.0],
+  "rigid_lock_column_radius_mm": 5.0,
+  "rigid_shell_density_g_cm3": 1.04,
+  "rigid_shell_effective_fill": 0.9,
+  "lock_plug_slip_mm": 0.1,
+  "provenance": {
+    "school_printer": "Printed on the school Zortrax M200 / M300 (original models, Z-Suite). Materials on hand: black Z-PETG, Z-ULTRAT, ABS, HIPS. No flexible filament, so no TPU (decided 2026-11-09: outsourcing TPU costs about 100,000 KRW).",
+    "rigid_shell": "The TPU lattice + skin is replaced by a hollow rigid shell (white/light ABS, HIPS or ULTRAT): a 2 mm outer wall, an equator flange (r 44.5-50, z +/-4) that keeps the lap joint (the inner alignment ring of H0.7 is dropped; the lap aligns the halves), 2 mm radial ribs, tubes round the coil holder, speaker module and brass bore, and columns round the 3 lock screws. Every pocket of H0.7 is kept: the shell is the H0.7 solid intersected with these zones. The hollow lets LED light spread before it reaches the wall.",
+    "rigid_rib_angles_deg": "Three half-ribs at 30/160/280 deg (about 120 deg apart), away from the coil holder (0), the speaker module (225) and the lock columns (60/180/300). Their inner edge follows the core cavity, so they hold the core sideways, from above and from below.",
+    "lock": "Same hidden-screw lock as H0.7, but without the PETG posts: the M2 x 12 screw threads straight into a 1.6 mm pilot in the lower lock column (ABS/HIPS take self-tapping M2 well). The bore plug is printed in the shell material, slip fit (-0.1 mm) and glued.",
+    "impact": "A rigid shell has no crush stroke: no impact budget. Not for hard throws at people; play by rolling, catching and soft tosses. Put foam pads round the core (as before) so the electronics are not shaken loose."
+  }
+}

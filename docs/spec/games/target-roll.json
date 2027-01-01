@@ -1,0 +1,31 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "target-roll",
+  "title": "타깃 굴리기",
+  "game_type": "TARGET_ROLL",
+  "mode": "VISION",
+  "players": {
+    "count": 1,
+    "balls": 1,
+    "turns": "ALTERNATE"
+  },
+  "rounds": 3,
+  "params": {
+    "mat": "target_rings",
+    "points": [
+      30,
+      20,
+      10
+    ]
+  },
+  "texts": {
+    "intro": "공을 굴려서 가운데 원에 멈추게 해 봐!",
+    "win": "가운데 명중!",
+    "lose": "조금만 더!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "FAIL"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "goal",
+  "title": "골대 넣기",
+  "game_type": "GOAL",
+  "mode": "VISION",
+  "players": {
+    "count": 1,
+    "balls": 1,
+    "turns": "ALTERNATE"
+  },
+  "rounds": 1,
+  "params": {
+    "mat": "goal",
+    "shots": 5,
+    "allow_throw": false
+  },
+  "texts": {
+    "intro": "출발선에서 굴려서 골대 안에 넣어!",
+    "win": "골인!",
+    "lose": "아깝다, 골대 밖이야!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "FAIL"
+  }
+}

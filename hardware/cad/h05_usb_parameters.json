@@ -1,0 +1,9 @@
+{
+  "revision": "H0.5-USB",
+  "status": "UNPOWERED_LAYOUT_STUDY_NOT_RELEASED_FOR_ASSEMBLY",
+  "base_parameters": "h05_ball_parameters.json",
+  "usb_c_port": true,
+  "provenance": {
+    "usb_c_port": "H0.5 with the optional power-only USB-C port and snap-in flush plug enabled."
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "color_grid",
+  "title": "색 칸 매트",
+  "description": "2x2 큰 칸(빨강 red, 노랑 yellow, 초록 green, 파랑 blue). 칸 사이와 둘레의 흰 여백은 gap.",
+  "size_mm": [
+    800,
+    600
+  ],
+  "markers": {
+    "dictionary": "DICT_4X4_50",
+    "size_mm": 80,
+    "items": [
+      {
+        "id": 0,
+        "center_mm": [
+          60,
+          60
+        ]
+      },
+      {
+        "id": 1,
+        "center_mm": [
+          740,
+          60
+        ]
+      },
+      {
+        "id": 2,
+        "center_mm": [
+          740,
+          540
+        ]
+      },
+      {
+        "id": 3,
+        "center_mm": [
+          60,
+          540
+        ]
+      }
+    ]
+  },
+  "zones": [
+    {
+      "id": "red",
+      "shape": "rect",
+      "rect_mm": [
+        120,
+        20,
+        260,
+        260
+      ],
+      "fill": "#F7C8C2",
+      "stroke": "#9A9A9A",
+      "label": "RED"
+    },
+    {
+      "id": "yellow",
+      "shape": "rect",
+      "rect_mm": [
+        420,
+        20,
+        260,
+        260
+      ],
+      "fill": "#FAEDAD",
+      "stroke": "#9A9A9A",
+      "label": "YELLOW"
+    },
+    {
+      "id": "green",
+      "shape": "rect",
+      "rect_mm": [
+        120,
+        320,
+        260,
+        260
+      ],
+      "fill": "#CFEAC5",
+      "stroke": "#9A9A9A",
+      "label": "GREEN"
+    },
+    {
+      "id": "blue",
+      "shape": "rect",
+      "rect_mm": [
+        420,
+        320,
+        260,
+        260
+      ],
+      "fill": "#CAD8F3",
+      "stroke": "#9A9A9A",
+      "label": "BLUE"
+    }
+  ],
+  "default_zone": "gap",
+  "draw": []
+}

@@ -1,0 +1,21 @@
+# Python environments and caches
+.venv/
+.venv-cad/
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+
+# Scratch and generated caches
+tmp/
+graphify-out/cache/
+
+# Blender autosave backups
+*.blend1
+
+# Slicer / tool logs
+*.log
+
+# Railway IaC SDK (npm)
+node_modules/

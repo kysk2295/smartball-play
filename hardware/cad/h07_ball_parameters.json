@@ -1,0 +1,27 @@
+{
+  "base_parameters": "h06_ball_parameters.json",
+  "revision": "H0.7",
+  "status": "UNPOWERED_LAYOUT_STUDY_NOT_RELEASED_FOR_ASSEMBLY",
+  "lock_angles_deg": [60, 180, 300],
+  "lock_radius_mm": 33.0,
+  "lock_post_mm": [7.0, 12.0],
+  "lock_post_foot_mm": [9.0, 2.0],
+  "lock_pocket_clearance_mm": 0.15,
+  "lock_pilot_mm": [1.6, 11.0],
+  "lock_clearance_hole_mm": 2.4,
+  "lock_bore_mm": 5.6,
+  "lock_seat_z_mm": 4.0,
+  "lock_washer_mm": [5.0, 0.4],
+  "lock_screw_head_mm": [3.8, 1.3],
+  "lock_screw_mm": [2.0, 12.0],
+  "lock_plug_length_mm": 5.0,
+  "lock_plug_interference_mm": 0.1,
+  "stainless_density_g_cm3": 7.9,
+  "provenance": {
+    "hemisphere_lock": "Hidden-screw lock (decided 2026-11-08). A twist lock is not possible because the coil holder and speaker module are clamped across the seam by both halves. 3 PETG posts (body 7 x 12 mm + 9 x 2 mm foot) are pushed into pockets in the lower lattice from the equator face; the TPU pocket wall stretches over the foot (0.85 mm radial undercut) and the post is glued (soft urethane/silicone). A2 stainless M2 x 12 pan-head screws + 5 mm washers come down through 5.6 mm bores in the upper half, seat 4 mm above the equator and thread about 7.6 mm into a 1.6 mm pilot. The bore mouth is closed with a printed TPU plug (0.1 mm radial press, glued).",
+    "lock_angles_deg": "60/180/300 deg: 120 deg apart, clear of the coil holder (0 deg), speaker module (225 deg), brass trim bore (about 140 deg, upper half) and both lead channels. The CAD checks that no bore or pocket runs into another cavity.",
+    "lock_radius_mm": "33 mm from the ball axis: outside the core cavity (about 27.2 mm) and the coil-holder pocket, inside the skin and the liner alignment ring (41 mm).",
+    "lock_screw": "Use A2 stainless (weakly magnetic) or brass screws, not plain steel, near the alignment magnets and coil. A drop of thread locker against loosening under repeated impact.",
+    "lock_plug": "Plug must be glued in: a loose plug is a small part. Head sits about 2 cm below the skin so it cannot be touched even if a plug comes out."
+  }
+}

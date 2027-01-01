@@ -1,0 +1,28 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "egg-delivery",
+  "title": "살금살금 배달",
+  "game_type": "EGG_DELIVERY",
+  "mode": "SENSOR",
+  "players": {
+    "count": 2,
+    "balls": 1,
+    "turns": "ALTERNATE"
+  },
+  "rounds": 1,
+  "params": {
+    "impact_level": "NORMAL",
+    "time_limit_s": 40,
+    "legs": 2
+  },
+  "texts": {
+    "intro": "공은 달걀이야! 깨지지 않게 친구에게 배달해!",
+    "win": "배달 성공!",
+    "lose": "쨍그랑! 달걀이 깨졌어!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "FAIL"
+  }
+}

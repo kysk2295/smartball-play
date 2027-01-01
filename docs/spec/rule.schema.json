@@ -1,0 +1,566 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "smartball.rule/1",
+  "title": "SmartBall Play rule v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "game_type",
+    "mode",
+    "players",
+    "rounds",
+    "params",
+    "texts",
+    "feedback"
+  ],
+  "properties": {
+    "schema": {
+      "const": "smartball.rule/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,40}$"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "game_type": {
+      "enum": [
+        "SHAKE_COUNT",
+        "BOMB_PASS",
+        "FREEZE",
+        "SPIN_TOP",
+        "EGG_DELIVERY",
+        "TARGET_ROLL",
+        "CURLING",
+        "COLOR_CALL",
+        "BINGO",
+        "GOAL"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "SENSOR",
+        "VISION"
+      ]
+    },
+    "players": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "balls",
+        "turns"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "balls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "turns": {
+          "enum": [
+            "ALTERNATE",
+            "SIMULTANEOUS"
+          ]
+        }
+      }
+    },
+    "rounds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "params": {
+      "type": "object"
+    },
+    "texts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intro",
+        "win",
+        "lose"
+      ],
+      "properties": {
+        "intro": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "win": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "lose": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "round_start": {
+          "type": "string",
+          "maxLength": 60
+        }
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "on_event",
+        "on_win",
+        "on_lose"
+      ],
+      "properties": {
+        "on_event": {
+          "enum": [
+            "OK",
+            "FAIL",
+            "TICK",
+            "BOOM",
+            "GO",
+            "CAPTURE"
+          ]
+        },
+        "on_win": {
+          "enum": [
+            "OK",
+            "FAIL",
+            "TICK",
+            "BOOM",
+            "GO",
+            "CAPTURE"
+          ]
+        },
+        "on_lose": {
+          "enum": [
+            "OK",
+            "FAIL",
+            "TICK",
+            "BOOM",
+            "GO",
+            "CAPTURE"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "SHAKE_COUNT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "SENSOR"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time_s",
+              "target_count"
+            ],
+            "properties": {
+              "time_s": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 30
+              },
+              "target_count": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 30
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "BOMB_PASS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "SENSOR"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fuse_min_s",
+              "fuse_max_s",
+              "tick_speedup"
+            ],
+            "properties": {
+              "fuse_min_s": {
+                "type": "integer",
+                "minimum": 10,
+                "maximum": 60
+              },
+              "fuse_max_s": {
+                "type": "integer",
+                "minimum": 10,
+                "maximum": 60
+              },
+              "tick_speedup": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "FREEZE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "SENSOR"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "play_s",
+              "hold_s",
+              "hold_step_s",
+              "tolerance"
+            ],
+            "properties": {
+              "play_s": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 20
+              },
+              "hold_s": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 10
+              },
+              "hold_step_s": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "tolerance": {
+                "enum": [
+                  "EASY",
+                  "NORMAL",
+                  "HARD"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "SPIN_TOP"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "SENSOR"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "measure",
+              "attempts"
+            ],
+            "properties": {
+              "measure": {
+                "enum": [
+                  "MAX_RPM",
+                  "TURNS"
+                ]
+              },
+              "attempts": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "EGG_DELIVERY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "SENSOR"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "impact_level",
+              "time_limit_s",
+              "legs"
+            ],
+            "properties": {
+              "impact_level": {
+                "enum": [
+                  "EASY",
+                  "NORMAL",
+                  "HARD"
+                ]
+              },
+              "time_limit_s": {
+                "type": "integer",
+                "minimum": 10,
+                "maximum": 120
+              },
+              "legs": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "TARGET_ROLL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "VISION"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mat",
+              "points"
+            ],
+            "properties": {
+              "mat": {
+                "const": "target_rings"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "CURLING"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "VISION"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mat",
+              "stones_per_player"
+            ],
+            "properties": {
+              "mat": {
+                "const": "target_rings"
+              },
+              "stones_per_player": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "COLOR_CALL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "VISION"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mat",
+              "calls"
+            ],
+            "properties": {
+              "mat": {
+                "const": "color_grid"
+              },
+              "calls": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 10
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "BINGO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "VISION"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mat",
+              "lines_to_win"
+            ],
+            "properties": {
+              "mat": {
+                "const": "grid_3x3"
+              },
+              "lines_to_win": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "game_type": {
+            "const": "GOAL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "VISION"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mat",
+              "shots",
+              "allow_throw"
+            ],
+            "properties": {
+              "mat": {
+                "const": "goal"
+              },
+              "shots": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 10
+              },
+              "allow_throw": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "VISION"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "players": {
+            "properties": {
+              "turns": {
+                "const": "ALTERNATE"
+              },
+              "balls": {
+                "const": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

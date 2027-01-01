@@ -1,0 +1,27 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "color-call",
+  "title": "색 칸 맞히기",
+  "game_type": "COLOR_CALL",
+  "mode": "VISION",
+  "players": {
+    "count": 1,
+    "balls": 1,
+    "turns": "ALTERNATE"
+  },
+  "rounds": 1,
+  "params": {
+    "mat": "color_grid",
+    "calls": 5
+  },
+  "texts": {
+    "intro": "내가 부르는 색 칸에 공을 굴려 넣어!",
+    "win": "색깔 박사!",
+    "lose": "다른 칸에 들어갔어!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "FAIL"
+  }
+}

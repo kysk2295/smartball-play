@@ -1,0 +1,27 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "shake-10s",
+  "title": "10초 흔들기",
+  "game_type": "SHAKE_COUNT",
+  "mode": "SENSOR",
+  "players": {
+    "count": 1,
+    "balls": 1,
+    "turns": "ALTERNATE"
+  },
+  "rounds": 1,
+  "params": {
+    "time_s": 10,
+    "target_count": 5
+  },
+  "texts": {
+    "intro": "10초 안에 공을 다섯 번 흔들어!",
+    "win": "성공!",
+    "lose": "아깝다, 다시 해 보자!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "FAIL"
+  }
+}

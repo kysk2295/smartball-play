@@ -1,0 +1,12 @@
+fastapi==0.162.2
+uvicorn[standard]==0.54.0
+python-multipart==0.0.33
+opencv-contrib-python-headless==5.0.0.93
+numpy==2.5.4
+jsonschema==4.26.0
+anthropic==2.6.0
+reportlab==5.1.0
+psycopg[binary]==3.3.9
+# tests
+pytest==9.2.0
+httpx==0.28.1

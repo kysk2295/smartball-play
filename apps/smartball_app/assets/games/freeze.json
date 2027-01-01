@@ -1,0 +1,29 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "freeze",
+  "title": "얼음 땡",
+  "game_type": "FREEZE",
+  "mode": "SENSOR",
+  "players": {
+    "count": 2,
+    "balls": 2,
+    "turns": "SIMULTANEOUS"
+  },
+  "rounds": 3,
+  "params": {
+    "play_s": 10,
+    "hold_s": 3,
+    "hold_step_s": 1,
+    "tolerance": "NORMAL"
+  },
+  "texts": {
+    "intro": "음악이 멈추면 공을 꼼짝 말고 들고 있어!",
+    "win": "끝까지 버텼다!",
+    "lose": "앗, 움직였어!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "FAIL"
+  }
+}

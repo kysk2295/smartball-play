@@ -1,0 +1,28 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "bomb-pass",
+  "title": "폭탄 돌리기",
+  "game_type": "BOMB_PASS",
+  "mode": "SENSOR",
+  "players": {
+    "count": 2,
+    "balls": 1,
+    "turns": "ALTERNATE"
+  },
+  "rounds": 3,
+  "params": {
+    "fuse_min_s": 15,
+    "fuse_max_s": 40,
+    "tick_speedup": true
+  },
+  "texts": {
+    "intro": "공을 빨리 넘겨! 폭탄이 언제 터질지 몰라!",
+    "win": "살아남았다!",
+    "lose": "펑! 폭탄이 터졌어!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "BOOM"
+  }
+}

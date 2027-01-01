@@ -1,0 +1,164 @@
+{
+  "id": "grid_3x3",
+  "title": "빙고 매트",
+  "description": "3x3 칸, 왼위부터 오른쪽으로 cell_1..cell_9 (한 칸 180mm). 칸 밖은 outside.",
+  "size_mm": [
+    800,
+    600
+  ],
+  "markers": {
+    "dictionary": "DICT_4X4_50",
+    "size_mm": 80,
+    "items": [
+      {
+        "id": 0,
+        "center_mm": [
+          60,
+          60
+        ]
+      },
+      {
+        "id": 1,
+        "center_mm": [
+          740,
+          60
+        ]
+      },
+      {
+        "id": 2,
+        "center_mm": [
+          740,
+          540
+        ]
+      },
+      {
+        "id": 3,
+        "center_mm": [
+          60,
+          540
+        ]
+      }
+    ]
+  },
+  "zones": [
+    {
+      "id": "cell_1",
+      "shape": "rect",
+      "rect_mm": [
+        130,
+        30,
+        180,
+        180
+      ],
+      "fill": "#EDEFF4",
+      "stroke": "#9A9A9A",
+      "label": "1"
+    },
+    {
+      "id": "cell_2",
+      "shape": "rect",
+      "rect_mm": [
+        310,
+        30,
+        180,
+        180
+      ],
+      "fill": "#FBF6EA",
+      "stroke": "#9A9A9A",
+      "label": "2"
+    },
+    {
+      "id": "cell_3",
+      "shape": "rect",
+      "rect_mm": [
+        490,
+        30,
+        180,
+        180
+      ],
+      "fill": "#EDEFF4",
+      "stroke": "#9A9A9A",
+      "label": "3"
+    },
+    {
+      "id": "cell_4",
+      "shape": "rect",
+      "rect_mm": [
+        130,
+        210,
+        180,
+        180
+      ],
+      "fill": "#FBF6EA",
+      "stroke": "#9A9A9A",
+      "label": "4"
+    },
+    {
+      "id": "cell_5",
+      "shape": "rect",
+      "rect_mm": [
+        310,
+        210,
+        180,
+        180
+      ],
+      "fill": "#EDEFF4",
+      "stroke": "#9A9A9A",
+      "label": "5"
+    },
+    {
+      "id": "cell_6",
+      "shape": "rect",
+      "rect_mm": [
+        490,
+        210,
+        180,
+        180
+      ],
+      "fill": "#FBF6EA",
+      "stroke": "#9A9A9A",
+      "label": "6"
+    },
+    {
+      "id": "cell_7",
+      "shape": "rect",
+      "rect_mm": [
+        130,
+        390,
+        180,
+        180
+      ],
+      "fill": "#EDEFF4",
+      "stroke": "#9A9A9A",
+      "label": "7"
+    },
+    {
+      "id": "cell_8",
+      "shape": "rect",
+      "rect_mm": [
+        310,
+        390,
+        180,
+        180
+      ],
+      "fill": "#FBF6EA",
+      "stroke": "#9A9A9A",
+      "label": "8"
+    },
+    {
+      "id": "cell_9",
+      "shape": "rect",
+      "rect_mm": [
+        490,
+        390,
+        180,
+        180
+      ],
+      "fill": "#EDEFF4",
+      "stroke": "#9A9A9A",
+      "label": "9"
+    }
+  ],
+  "default_zone": "outside",
+  "draw": []
+}

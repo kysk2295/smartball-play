@@ -1,0 +1,27 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "bingo",
+  "title": "공 빙고",
+  "game_type": "BINGO",
+  "mode": "VISION",
+  "players": {
+    "count": 2,
+    "balls": 1,
+    "turns": "ALTERNATE"
+  },
+  "rounds": 1,
+  "params": {
+    "mat": "grid_3x3",
+    "lines_to_win": 1
+  },
+  "texts": {
+    "intro": "칸에 공을 멈춰서 내 칸으로 만들자! 한 줄이면 빙고!",
+    "win": "빙고!",
+    "lose": "아직 빙고가 아니야!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "FAIL"
+  }
+}

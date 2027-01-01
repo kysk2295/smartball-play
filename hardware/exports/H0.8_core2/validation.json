@@ -1,0 +1,36 @@
+{
+  "problems_mm3": {},
+  "slots": {
+    "led": {
+      "azimuth": 45,
+      "width_mm": 4.4
+    },
+    "speaker": {
+      "azimuth": 225,
+      "width_mm": 5.4
+    },
+    "coil": {
+      "azimuth": 16,
+      "width_mm": 4.4
+    }
+  },
+  "slot_depth_from_rim_mm": 9.7,
+  "largest_tube_checked_mm": 3.5,
+  "crush_interference_mm3": 1.526,
+  "wrong_way_round_overlap_mm3": 10.107,
+  "volume_cm3": {
+    "base": 11.0,
+    "lid": 4.6,
+    "shelf": 2.3
+  },
+  "solids": {
+    "base": 1,
+    "lid": 1,
+    "shelf": 1
+  },
+  "valid": {
+    "base": true,
+    "lid": true,
+    "shelf": true
+  }
+}

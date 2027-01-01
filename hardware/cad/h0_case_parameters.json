@@ -1,0 +1,33 @@
+{
+  "revision": "H0.1",
+  "unit": "mm",
+  "status": "UNPOWERED_LAYOUT_STUDY_NOT_RELEASED_FOR_ASSEMBLY",
+  "board_envelope_mm": [23.0, 18.4, 6.5],
+  "battery_dummy_mm": [35.0, 25.0, 8.0],
+  "wall_mm": 2.4,
+  "floor_mm": 2.4,
+  "lid_mm": 2.4,
+  "side_clearance_mm": 0.6,
+  "end_gutter_mm": 2.0,
+  "side_gutter_mm": 6.0,
+  "divider_mm": 3.0,
+  "headroom_mm": 3.0,
+  "tray_mm": 2.0,
+  "stack_airgap_mm": 1.0,
+  "corner_radius_mm": 4.0,
+  "boss_radius_mm": 3.0,
+  "boss_inset_mm": 4.0,
+  "screw_clearance_diameter_mm": 2.4,
+  "usb_passage_width_mm": 14.0,
+  "usb_passage_height_mm": 8.0,
+  "ball_diameter_candidates_mm": [100.0, 120.0, 140.0],
+  "assumed_skin_mm": 4.0,
+  "assumed_liner_mm": 8.0,
+  "coupon_clearances_mm": [0.2, 0.3, 0.4],
+  "provenance": {
+    "board_envelope_mm": "Conservative placeholder around official reference CAD; actual Sense board, solder and connector heights NOT measured.",
+    "battery_dummy_mm": "Spatial placeholder only. No cell part number, capacity, protection, connector or charging compatibility selected.",
+    "usb_passage_width_mm": "Assumed cable overmold passage. Real plug and board receptacle position NOT measured.",
+    "all_other_dimensions": "Design proposals, not measured dimensions, safety requirements or manufacturing tolerances."
+  }
+}

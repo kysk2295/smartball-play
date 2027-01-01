@@ -1,0 +1,82 @@
+{
+  "revision": "H0.3W",
+  "status": "UNPOWERED_LAYOUT_STUDY_NOT_RELEASED_FOR_ASSEMBLY",
+  "base_parameters": "h03_ball_parameters.json",
+  "rx_coil_mm": [
+    25.0,
+    2.0
+  ],
+  "rx_board_mm": [
+    15.0,
+    10.0,
+    3.0
+  ],
+  "coil_cover_min_mm": 0.6,
+  "coil_holder_back_wall_mm": 1.0,
+  "coil_holder_side_wall_mm": 1.8,
+  "skin_thin_at_coil_mm": 2.0,
+  "dock_radius_mm": 38.0,
+  "dock_cup_clearance_mm": 0.5,
+  "dock_rim_x_mm": 36.0,
+  "dock_floor_mm": 1.2,
+  "tx_coil_mm": [
+    25.0,
+    2.0
+  ],
+  "tx_board_mm": [
+    30.0,
+    20.0,
+    4.0
+  ],
+  "dock_pocket_depth_mm": 6.3,
+  "dock_bottom_plate_mm": 3.0,
+  "usb_slot_mm": [
+    10.0,
+    4.0
+  ],
+  "wireless_mass_g": {
+    "rx_coil_and_board": 3.0
+  },
+  "provenance": {
+    "rx_coil_mm": "Planning value for a small non-Qi 5 V receiver coil of the XKT-510 / T3168 kit class (sold in 15-38 mm coil sizes, 1-20 mm working distance per listings). Not selected; measure the bought coil.",
+    "rx_board_mm": "Receiver rectifier board envelope; one listing gives 15 x 10 x 1 mm bare board, 3 mm allowed for parts.",
+    "skin_thin_at_coil_mm": "Skin is thinned from 4 to 2 mm over the coil so the coil sits closer to the dock coil.",
+    "tx_board_mm": "Transmitter board envelope with USB input, estimated.",
+    "dock": "Cradle printed in PETG/PLA; the ball rests with +X (coil side) down. Axis along +X in ball coordinates.",
+    "dock_fixing": "Bottom plate held by 3 x M2 self-tapping screws (pilot 1.6 mm into the body), heads in 4.4 mm counterbores; 3 recesses for 8 mm stick-on rubber feet.",
+    "dock_window_mm": "3 mm side hole opposite the USB slot at transmitter-board height for its status LED.",
+    "orientation_mark_mm": "Ring (mean radius, width, depth) engraved at -X on the skin: faces up when the ball sits coil-down in the dock. On a foam ball, draw or stick a dot instead."
+  },
+  "dock_screw_radius_mm": 31.0,
+  "dock_screw_angles_deg": [
+    90,
+    210,
+    330
+  ],
+  "dock_pilot_mm": [
+    1.6,
+    6.0
+  ],
+  "dock_clearance_hole_mm": 2.4,
+  "dock_counterbore_mm": [
+    4.4,
+    1.6
+  ],
+  "dock_feet_mm": [
+    8.5,
+    1.0
+  ],
+  "dock_feet_radius_mm": 28.0,
+  "dock_feet_angles_deg": [
+    30,
+    150,
+    270
+  ],
+  "dock_window_mm": 3.0,
+  "dock_window_angle_deg": 180,
+  "orientation_mark_mm": [
+    6.0,
+    1.0,
+    0.5
+  ]
+}

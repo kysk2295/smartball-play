@@ -1,0 +1,27 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "curling",
+  "title": "공 컬링",
+  "game_type": "CURLING",
+  "mode": "VISION",
+  "players": {
+    "count": 2,
+    "balls": 1,
+    "turns": "ALTERNATE"
+  },
+  "rounds": 1,
+  "params": {
+    "mat": "target_rings",
+    "stones_per_player": 3
+  },
+  "texts": {
+    "intro": "번갈아 굴려서 가운데에 더 가까운 사람이 이겨!",
+    "win": "가장 가까워!",
+    "lose": "다음 판에 다시!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "FAIL"
+  }
+}

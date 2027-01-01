@@ -1,0 +1,63 @@
+{
+  "revision": "H0.5",
+  "status": "UNPOWERED_LAYOUT_STUDY_NOT_RELEASED_FOR_ASSEMBLY",
+  "base_parameters": "h04_ball_parameters.json",
+  "battery_mm": [
+    32.0,
+    20.0,
+    7.0
+  ],
+  "speaker_mm": [
+    16.0,
+    4.5
+  ],
+  "speaker_elevation_deg": 30.0,
+  "speaker_front_radius_mm": 45.0,
+  "speaker_grille_hole_mm": 1.2,
+  "speaker_grille_ring_mm": 3.5,
+  "amp_board_mm": [
+    17.8,
+    17.8,
+    3.0
+  ],
+  "amp_wire_hole_mm": 3.0,
+  "usb_elevation_deg": 30.0,
+  "usb_module_mm": [
+    10.0,
+    12.0,
+    6.0
+  ],
+  "usb_opening_mm": [
+    13.0,
+    7.5
+  ],
+  "usb_plug_clearance_mm": 0.05,
+  "usb_notch_mm": [
+    4.0,
+    0.8,
+    0.8
+  ],
+  "extra_mass_g": {
+    "battery": 8.5,
+    "speaker": 2.5,
+    "amp": 1.5,
+    "usb_module": 2.0,
+    "usb_plug": 0.4
+  },
+  "provenance": {
+    "battery_mm": "702030 class LiPo with PCM (about 400 mAh), 2 mm thicker than 502030. Not selected; use the datasheet.",
+    "speaker_mm": "Round micro speaker, diameter x thickness, e.g. 15-16 mm 8 ohm 0.5-1 W. Faces outward at -X, tilted 30 deg toward +Z (off the equator seam), behind a grille with an acoustic vent membrane on the skin's inner face.",
+    "amp_board_mm": "I2S class-D amplifier breakout (MAX98357A class) lying on the lid on the +X side of the top LED pod (balances the speaker and USB-C at -X); wires through a lid hole.",
+    "usb_module_mm": "Power-only USB-C receptacle breakout with 5.1 k CC resistors (depth along the axis, width, height). Mouth at the skin inner face, 30 deg toward -Z from -X. Waterproof type preferred.",
+    "usb_opening_mm": "Rounded opening through the skin wide enough for a USB-C cable overmould. Closed by a plug cut from the skin itself (same TPU, spherical face, 0.05 mm fit gap) so only a hairline shows; small fingernail notch on its lower edge.",
+    "shells": "Liner and skin of each half are merged and printed as one TPU hemisphere; the outer 4 mm is printed dense using the exported skin modifier mesh.",
+    "usb_c_port": "Option. false (default, first prototype): wireless dock only, closed skin. true: power-only USB-C behind a flush TPU plug (see h05_usb_parameters.json).",
+    "usb_plug_flange_mm": "Plug retaining flange: overhang under the skin edge and thickness. The soft TPU skin edge flexes over it when the plug is pressed in."
+  },
+  "usb_opening_corner_radius_mm": 2.5,
+  "usb_c_port": false,
+  "usb_plug_flange_mm": [
+    0.6,
+    0.8
+  ]
+}

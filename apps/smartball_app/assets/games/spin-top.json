@@ -1,0 +1,27 @@
+{
+  "schema": "smartball.rule/1",
+  "id": "spin-top",
+  "title": "팽이 왕",
+  "game_type": "SPIN_TOP",
+  "mode": "SENSOR",
+  "players": {
+    "count": 2,
+    "balls": 1,
+    "turns": "ALTERNATE"
+  },
+  "rounds": 1,
+  "params": {
+    "measure": "TURNS",
+    "attempts": 2
+  },
+  "texts": {
+    "intro": "공을 팽이처럼 돌려 봐! 많이 돌수록 이겨!",
+    "win": "팽이 왕!",
+    "lose": "다음엔 더 많이 돌려 보자!"
+  },
+  "feedback": {
+    "on_event": "TICK",
+    "on_win": "OK",
+    "on_lose": "FAIL"
+  }
+}

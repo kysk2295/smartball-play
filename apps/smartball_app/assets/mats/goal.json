@@ -1,0 +1,114 @@
+{
+  "id": "goal",
+  "title": "골대 매트",
+  "description": "위쪽 가운데 300x150mm 골 구역(goal), 아래쪽 y=520mm 출발선. 그 밖은 outside.",
+  "size_mm": [
+    800,
+    600
+  ],
+  "markers": {
+    "dictionary": "DICT_4X4_50",
+    "size_mm": 80,
+    "items": [
+      {
+        "id": 0,
+        "center_mm": [
+          60,
+          60
+        ]
+      },
+      {
+        "id": 1,
+        "center_mm": [
+          740,
+          60
+        ]
+      },
+      {
+        "id": 2,
+        "center_mm": [
+          740,
+          540
+        ]
+      },
+      {
+        "id": 3,
+        "center_mm": [
+          60,
+          540
+        ]
+      }
+    ]
+  },
+  "zones": [
+    {
+      "id": "goal",
+      "shape": "rect",
+      "rect_mm": [
+        250,
+        30,
+        300,
+        150
+      ],
+      "fill": "#D5EECF",
+      "stroke": "#7A7A7A",
+      "label": "GOAL"
+    }
+  ],
+  "default_zone": "outside",
+  "draw": [
+    {
+      "type": "line",
+      "from_mm": [
+        250,
+        30
+      ],
+      "to_mm": [
+        250,
+        180
+      ],
+      "stroke": "#7A7A7A",
+      "width_mm": 6
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        550,
+        30
+      ],
+      "to_mm": [
+        550,
+        180
+      ],
+      "stroke": "#7A7A7A",
+      "width_mm": 6
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        180,
+        520
+      ],
+      "to_mm": [
+        620,
+        520
+      ],
+      "stroke": "#8C8C8C",
+      "width_mm": 4,
+      "dash_mm": [
+        20,
+        12
+      ]
+    },
+    {
+      "type": "text",
+      "at_mm": [
+        400,
+        565
+      ],
+      "text": "START",
+      "size_mm": 26,
+      "color": "#A8A8A8"
+    }
+  ]
+}

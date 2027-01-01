@@ -1,0 +1,107 @@
+{
+  "id": "target_rings",
+  "title": "과녁 매트",
+  "description": "중심 (400,300)에 반지름 60/140/240mm 원 3개. 안쪽부터 ring_1, ring_2, ring_3, 그 밖은 outside.",
+  "size_mm": [
+    800,
+    600
+  ],
+  "markers": {
+    "dictionary": "DICT_4X4_50",
+    "size_mm": 80,
+    "items": [
+      {
+        "id": 0,
+        "center_mm": [
+          60,
+          60
+        ]
+      },
+      {
+        "id": 1,
+        "center_mm": [
+          740,
+          60
+        ]
+      },
+      {
+        "id": 2,
+        "center_mm": [
+          740,
+          540
+        ]
+      },
+      {
+        "id": 3,
+        "center_mm": [
+          60,
+          540
+        ]
+      }
+    ]
+  },
+  "zones": [
+    {
+      "id": "ring_1",
+      "shape": "circle",
+      "center_mm": [
+        400,
+        300
+      ],
+      "radius_mm": 60,
+      "fill": "#FFE0B5",
+      "stroke": "#9A9A9A"
+    },
+    {
+      "id": "ring_2",
+      "shape": "circle",
+      "center_mm": [
+        400,
+        300
+      ],
+      "radius_mm": 140,
+      "fill": "#FFEFC7",
+      "stroke": "#9A9A9A"
+    },
+    {
+      "id": "ring_3",
+      "shape": "circle",
+      "center_mm": [
+        400,
+        300
+      ],
+      "radius_mm": 240,
+      "fill": "#E5F2D6",
+      "stroke": "#9A9A9A"
+    }
+  ],
+  "default_zone": "outside",
+  "draw": [
+    {
+      "type": "line",
+      "from_mm": [
+        390,
+        300
+      ],
+      "to_mm": [
+        410,
+        300
+      ],
+      "stroke": "#9A9A9A",
+      "width_mm": 1
+    },
+    {
+      "type": "line",
+      "from_mm": [
+        400,
+        290
+      ],
+      "to_mm": [
+        400,
+        310
+      ],
+      "stroke": "#9A9A9A",
+      "width_mm": 1
+    }
+  ]
+}

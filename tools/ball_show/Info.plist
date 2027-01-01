@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>kr.smartball.ballshow</string>
+  <key>CFBundleName</key><string>BallShow</string>
+  <key>CFBundleExecutable</key><string>BallShow</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSBluetoothAlwaysUsageDescription</key><string>영상 촬영용으로 스마트볼의 빛과 소리를 틀려고 블루투스를 씁니다.</string>
+</dict></plist>

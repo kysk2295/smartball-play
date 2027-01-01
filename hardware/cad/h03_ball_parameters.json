@@ -1,0 +1,78 @@
+{
+  "revision": "H0.3",
+  "status": "UNPOWERED_LAYOUT_STUDY_NOT_RELEASED_FOR_ASSEMBLY",
+  "base_parameters": "h02_case_parameters.json",
+  "lid_press_rib_mm": [
+    1.2,
+    0.5
+  ],
+  "strain_post_mm": [
+    2.0,
+    4.0
+  ],
+  "driver_board_mm": [
+    16.0,
+    5.0,
+    6.0
+  ],
+  "liner_cavity_clearance_mm": 0.5,
+  "wire_channel_mm": [
+    4.0,
+    5.0
+  ],
+  "liner_align_ring_mm": [
+    41.0,
+    1.5,
+    2.0
+  ],
+  "align_clearance_mm": 0.3,
+  "driver_board_g": 0.8,
+  "foam_density_g_cm3": 0.05,
+  "tpu_density_g_cm3": 1.21,
+  "tpu_liner_effective_fill": 0.12,
+  "tpu_skin_effective_fill": 0.5,
+  "provenance": {
+    "lid_press_rib_mm": "Rib width and gap left for 0.5 mm foam tape on top of the board envelope.",
+    "driver_board_mm": "Strip perfboard for an NPN motor driver (TO-92 transistor, diode, resistor) beside the board. Estimated.",
+    "liner_align_ring_mm": "Equator alignment ring on the lower liner half (inner radius, width, height).",
+    "densities": "Planning values for weight comparison only.",
+    "led_module_mm": "Small board with 2 addressable RGB LEDs (e.g. SK6812 MINI-E class) facing outward, one on the lid and one under the floor. Not selected.",
+    "light_cone_radius_mm": "Air cone through the liner from each LED pod to the skin (start, end radius) so light reaches a translucent skin.",
+    "skin_lap_mm": "Lap joint at the skin equator: lip width and height on the lower half, matching rebate on the upper half.",
+    "counterweight_mm": "Enlarged 2026-11-07 to the H0.3W size so the magnetic (H0.3) and wireless (H0.3W) cores share one printed base. Brass is cut to weight; the pocket may be partly empty."
+  },
+  "led_module_mm": [
+    12.0,
+    8.0,
+    3.2
+  ],
+  "led_pod_boss_mm": [
+    16.0,
+    12.0,
+    2.0
+  ],
+  "led_pod_floor_mm": 1.2,
+  "led_wire_groove_mm": [
+    2.0,
+    1.2
+  ],
+  "led_wire_hole_xy": [
+    18.0,
+    -10.0
+  ],
+  "led_wire_hole_diameter_mm": 2.2,
+  "light_cone_radius_mm": [
+    7.0,
+    16.0
+  ],
+  "skin_lap_mm": [
+    1.6,
+    3.0
+  ],
+  "led_modules_g": 1.0,
+  "counterweight_mm": [
+    10.0,
+    9.0,
+    7.0
+  ]
+}
